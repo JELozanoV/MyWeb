@@ -20,6 +20,7 @@
   --accent-2: 136 201 196;    /* c2 */
   --accent-fg: 32 102 107;    /* c4: acento legible como texto */
   --btn-bg: 32 102 107;       /* c4 con texto blanco: 6.6:1 */
+  --btn-bg-hover: 12 59 69;   /* c5: el hover sube el contraste */
   --btn-fg: 255 255 255;
   --grad-from: #3e9b94;
   --grad-to: #0c3b45;
@@ -27,6 +28,7 @@
   --logo-from: #3e9b94;
   --logo-to: #0c3b45;
   --glow-opacity: 0.22;
+  color-scheme: light;
 }
 
 .dark {
@@ -40,12 +42,14 @@
   --accent-2: 32 102 107;     /* c4 */
   --accent-fg: 136 201 196;   /* c2 */
   --btn-bg: 136 201 196;      /* c2 con texto oscuro: 8.1:1 */
+  --btn-bg-hover: 207 240 234; /* c1: el hover sube el contraste */
   --btn-fg: 6 42 49;
   --grad-from: #cff0ea;
   --grad-to: #3e9b94;
   --logo-from: #cff0ea;
   --logo-to: #3e9b94;
   --glow-opacity: 0.45;
+  color-scheme: dark;
 }
 
 @layer base {
@@ -62,6 +66,7 @@
     font-stretch: 112%;
     line-height: 1.08;
     letter-spacing: -0.02em;
+    text-wrap: balance;
   }
 
   p {
@@ -154,7 +159,7 @@
   }
 
   .btn-primary:hover {
-    background-color: rgb(var(--btn-bg) / 0.88);
+    background-color: rgb(var(--btn-bg-hover));
     box-shadow: 0 10px 32px -12px rgb(var(--accent) / 0.7);
   }
 

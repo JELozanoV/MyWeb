@@ -101,7 +101,7 @@ function ProjectCard({ project, featured }: ProjectCardProps) {
                 href={project.credit.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-medium text-accent-fg underline-offset-4 hover:underline"
+                className="font-medium text-accent-fg underline decoration-accent/60 underline-offset-4 hover:decoration-current"
               >
                 {project.credit.name}
               </a>
