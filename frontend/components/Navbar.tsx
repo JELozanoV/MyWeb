@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import Image from 'next/image';
 import { AnimatePresence, motion, useScroll } from 'motion/react';
 import { FiSun, FiMoon, FiMenu, FiX } from 'react-icons/fi';
 import { useLocale } from '../src/context/LocaleContext';
@@ -7,6 +6,7 @@ import { useContent } from '../src/hooks/useContent';
 import { useTheme } from '../src/context/ThemeContext';
 import { useActiveSection } from '../src/hooks/useActiveSection';
 import { useScrollToSection } from '../src/hooks/useScrollToSection';
+import LogoMark from './ui/LogoMark';
 
 // Secciones del menú, en el orden en que aparecen en la página.
 // Cada id debe existir como clave en content/{locale}/nav.ts
@@ -47,17 +47,10 @@ export default function Navbar() {
         <nav className="flex h-14 items-center justify-between gap-2 rounded-full border border-line bg-surface/75 pl-4 pr-2.5 shadow-lg shadow-black/5 backdrop-blur-xl">
           <button
             onClick={() => goTo('hero')}
-            className="shrink-0 rounded-lg p-1 transition-transform duration-300 hover:scale-110"
+            className="shrink-0 rounded-lg p-1 text-fg transition-colors hover:text-accent-fg"
             aria-label={labels.nav.home}
           >
-            <Image
-              src="/logo.svg"
-              alt=""
-              width={48}
-              height={32}
-              preload
-              className="h-7 w-10 object-contain brightness-0 dark:brightness-100"
-            />
+            <LogoMark className="h-7 w-11" />
           </button>
 
           <ul className="hidden items-center gap-0.5 lg:flex">
