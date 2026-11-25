@@ -3,52 +3,54 @@
 @tailwind utilities;
 
 /*
- * Paleta teal de marca:
- *   c1 #CFF0EA  c2 #88C9C4  c3 #3E9B94  c4 #20666B  c5 #0C3B45
+ * Paleta azul de marca:
+ *   c1 #C6EBF6  c2 #B2D6EB  c3 #A1BEDD  c4 #829CC9  c5 #6D85BA
+ * Son tonos claros a medios: el fondo oscuro (marino) y los azules legibles
+ * como texto en tema claro se derivan del tono de c5.
  * Tokens en tripletas RGB para poder usar opacidad en Tailwind (`bg-accent/20`).
  * `:root` es el tema claro y `.dark` el oscuro (el sitio es oscuro primero).
  * Contrastes verificados (WCAG AA): fg y muted ≥ 4.5:1 sobre bg, surface y surface-2.
  */
 :root {
-  --bg: 243 250 248;          /* tinte de c1 */
+  --bg: 244 249 252;          /* tinte de c1 */
   --surface: 255 255 255;
-  --surface-2: 207 240 234;   /* c1 */
-  --line: 185 220 215;
-  --fg: 12 59 69;             /* c5 */
-  --muted: 71 106 109;
-  --accent: 62 155 148;       /* c3: solo rellenos y bordes, no texto */
-  --accent-2: 136 201 196;    /* c2 */
-  --accent-fg: 32 102 107;    /* c4: acento legible como texto */
-  --btn-bg: 32 102 107;       /* c4 con texto blanco: 6.6:1 */
-  --btn-bg-hover: 12 59 69;   /* c5: el hover sube el contraste */
+  --surface-2: 198 235 246;   /* c1 */
+  --line: 178 214 235;        /* c2 */
+  --fg: 22 33 61;             /* marino derivado: 12.6:1 sobre c1 */
+  --muted: 74 88 120;         /* 5.6:1 sobre c1 */
+  --accent: 109 133 186;      /* c5: solo rellenos y bordes, no texto (3.5:1) */
+  --accent-2: 161 190 221;    /* c3 */
+  --accent-fg: 63 85 144;     /* c5 oscurecido: acento legible como texto (5.7:1 sobre c1) */
+  --btn-bg: 63 85 144;        /* texto blanco: 7.2:1 */
+  --btn-bg-hover: 22 33 61;   /* el hover sube el contraste */
   --btn-fg: 255 255 255;
-  --grad-from: #3e9b94;
-  --grad-to: #0c3b45;
+  --grad-from: #6d85ba;
+  --grad-to: #3f5590;
   /* Colores del logo animado (HeroLogo, Navbar) */
-  --logo-from: #3e9b94;
-  --logo-to: #0c3b45;
-  --glow-opacity: 0.22;
+  --logo-from: #6d85ba;
+  --logo-to: #3f5590;
+  --glow-opacity: 0.35;
   color-scheme: light;
 }
 
 .dark {
-  --bg: 6 42 49;              /* más profundo que c5 */
-  --surface: 12 59 69;        /* c5 */
-  --surface-2: 17 74 85;
-  --line: 32 102 107;         /* c4 */
-  --fg: 230 246 243;
-  --muted: 157 189 185;
-  --accent: 62 155 148;       /* c3 */
-  --accent-2: 32 102 107;     /* c4 */
-  --accent-fg: 136 201 196;   /* c2 */
-  --btn-bg: 136 201 196;      /* c2 con texto oscuro: 8.1:1 */
-  --btn-bg-hover: 207 240 234; /* c1: el hover sube el contraste */
-  --btn-fg: 6 42 49;
-  --grad-from: #cff0ea;
-  --grad-to: #3e9b94;
-  --logo-from: #cff0ea;
-  --logo-to: #3e9b94;
-  --glow-opacity: 0.45;
+  --bg: 11 18 34;             /* marino derivado del tono de c5 */
+  --surface: 18 27 49;
+  --surface-2: 26 37 64;
+  --line: 42 58 94;
+  --fg: 234 245 251;
+  --muted: 161 190 221;       /* c3: 7.9:1 sobre surface-2 */
+  --accent: 130 156 201;      /* c4 */
+  --accent-2: 109 133 186;    /* c5 */
+  --accent-fg: 178 214 235;   /* c2 */
+  --btn-bg: 198 235 246;      /* c1 con texto marino: 14.8:1 */
+  --btn-bg-hover: 234 245 251; /* el hover sube el contraste */
+  --btn-fg: 11 18 34;
+  --grad-from: #c6ebf6;
+  --grad-to: #829cc9;
+  --logo-from: #c6ebf6;
+  --logo-to: #829cc9;
+  --glow-opacity: 0.35;
   color-scheme: dark;
 }
 
@@ -288,7 +290,7 @@
   }
 }
 
-/* Fondo fijo: un solo brillo teal estático arriba */
+/* Fondo fijo: un solo brillo de color estático arriba */
 .site-glow {
   position: absolute;
   left: 50%;

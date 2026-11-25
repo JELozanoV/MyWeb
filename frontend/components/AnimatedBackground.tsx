@@ -1,4 +1,4 @@
-// Fondo fijo del sitio: un brillo teal estático arriba (ver `.site-glow` en
+// Fondo fijo del sitio: un brillo de color estático arriba (ver `.site-glow` en
 // globals.css). Es solo CSS y no se anima: el movimiento se reserva para el logo.
 export default function AnimatedBackground() {
   return (
