@@ -1,6 +1,6 @@
 export const hero = {
   badge: 'Available for new projects',
-  // The headline has three parts; `titleHighlight` gets the brand gradient
+  // The headline has three parts that enter staggered
   titleStart: 'I build web products',
   titleHighlight: 'fast and scalable',
   titleEnd: 'with AI built in.',

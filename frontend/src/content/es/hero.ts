@@ -1,6 +1,6 @@
 export const hero = {
   badge: 'Disponible para nuevos proyectos',
-  // El titular se arma en tres tramos; `titleHighlight` va con el degradado de marca
+  // El titular se arma en tres tramos que entran escalonados
   titleStart: 'Construyo productos web',
   titleHighlight: 'rápidos y escalables',
   titleEnd: 'con IA integrada.',

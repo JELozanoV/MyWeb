@@ -43,8 +43,11 @@ module.exports = {
           to: { transform: 'translateY(0)' },
         },
         'fade-up': {
-          from: { opacity: '0', transform: 'translateY(20px)' },
+          from: { opacity: '0', transform: 'translateY(var(--fade-distance, 20px))' },
           to: { opacity: '1', transform: 'translateY(0)' },
+        },
+        'fade-in': {
+          from: { opacity: '0' },
         },
         'pulse-dot': {
           '0%': { transform: 'scale(1)', opacity: '0.7' },
@@ -56,6 +59,7 @@ module.exports = {
         'pulse-dot': 'pulse-dot 1.8s ease-out infinite',
         'word-rise': 'word-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both',
         'fade-up': 'fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both',
+        'fade-in': 'fade-in 0.5s ease-out both',
       },
     },
   },
