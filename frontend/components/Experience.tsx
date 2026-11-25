@@ -1,60 +1,55 @@
-import { useRef } from 'react';
-import { motion, useScroll } from 'motion/react';
 import { useContent } from '../src/hooks/useContent';
 import SectionHeading from './ui/SectionHeading';
-import Reveal from './ui/Reveal';
+import { RevealGroup, RevealItem } from './ui/Reveal';
 
+// Un cargo sigue vigente si su fecha de fin no es un año ("Actualidad" / "Present")
+const isCurrent = (endDate: string) => !/^\d{4}$/.test(endDate.trim());
+
+/**
+ * Trayectoria como una tabla de tiempos de carrera: posición, cargo y empresa,
+ * y periodo en mono. Los cargos vigentes llevan una franja de color a la
+ * izquierda. Numerar tiene sentido aquí porque es una secuencia real.
+ */
 export default function Experience() {
   const { experience, ui } = useContent();
-  const timelineRef = useRef<HTMLDivElement>(null);
-  // La línea de tiempo se "dibuja" a medida que la sección pasa por la pantalla
-  const { scrollYProgress } = useScroll({
-    target: timelineRef,
-    offset: ['start 75%', 'end 55%'],
-  });
 
   return (
     <section id="experience" className="section-padding">
-      <div className="mx-auto max-w-6xl container-padding lg:grid lg:grid-cols-[0.7fr_1.3fr] lg:gap-12">
-        <SectionHeading eyebrow={ui.eyebrows.experience} title={ui.sections.experience} />
+      <div className="mx-auto max-w-6xl container-padding">
+        <SectionHeading title={ui.sections.experience} />
 
-        <div ref={timelineRef} className="relative pl-8 md:pl-12">
-          {/* Riel y progreso */}
-          <div aria-hidden className="absolute bottom-0 left-[7px] top-0 w-px bg-line md:left-[11px]" />
-          <motion.div
-            aria-hidden
-            className="absolute bottom-0 left-[7px] top-0 w-px origin-top md:left-[11px]"
-            style={{
-              scaleY: scrollYProgress,
-              backgroundImage: 'linear-gradient(180deg, var(--grad-from), var(--grad-to))',
-            }}
-          />
+        <RevealGroup className="border-b border-line" stagger={0.08}>
+          {experience.map((exp, index) => {
+            const current = isCurrent(exp.endDate);
+            return (
+              // Índice como clave: el texto cambia con el idioma y remontaría la fila
+              <RevealItem
+                key={index}
+                className="relative grid grid-cols-[2.75rem_1fr] gap-x-4 gap-y-3 border-t border-line py-7 pl-5 md:grid-cols-[4rem_1fr_auto] md:gap-x-8 md:py-9 md:pl-7"
+              >
+                {current && <span aria-hidden className="absolute bottom-7 left-0 top-7 w-1 rounded-full bg-accent md:bottom-9 md:top-9" />}
 
-          <ol className="space-y-10">
-            {experience.map((exp, index) => (
-              <li key={index} className="relative">
                 <span
-                  aria-hidden
-                  className="absolute -left-8 top-8 h-[15px] w-[15px] rounded-full border-2 border-accent bg-bg shadow-[0_0_0_4px_rgb(var(--accent)/0.18)] md:-left-12 md:h-[23px] md:w-[23px]"
-                />
-                <Reveal delay={index * 0.05}>
-                  <div className="card">
-                    <div className="relative flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
-                      <div>
-                        <h3 className="text-xl font-semibold md:text-2xl">{exp.position}</h3>
-                        <p className="mt-1 font-medium text-accent-fg">{exp.company}</p>
-                      </div>
-                      <span className="chip shrink-0 self-start font-mono">
-                        {exp.startDate === exp.endDate ? exp.startDate : `${exp.startDate} - ${exp.endDate}`}
-                      </span>
-                    </div>
-                    <p className="relative mt-4">{exp.description}</p>
-                  </div>
-                </Reveal>
-              </li>
-            ))}
-          </ol>
-        </div>
+                  className={`font-mono text-2xl font-medium tabular-nums md:text-3xl ${
+                    current ? 'text-accent-fg' : 'text-muted'
+                  }`}
+                >
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+
+                <div>
+                  <h3 className="text-xl md:text-2xl">{exp.position}</h3>
+                  <p className="mt-1 font-medium text-accent-fg">{exp.company}</p>
+                  <p className="mt-4 max-w-3xl">{exp.description}</p>
+                </div>
+
+                <span className="col-start-2 font-mono text-sm tabular-nums text-muted md:col-start-auto md:pt-1.5 md:text-right">
+                  {exp.startDate === exp.endDate ? exp.startDate : `${exp.startDate} – ${exp.endDate}`}
+                </span>
+              </RevealItem>
+            );
+          })}
+        </RevealGroup>
       </div>
     </section>
   );

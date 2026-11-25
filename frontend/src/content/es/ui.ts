@@ -7,15 +7,6 @@ export const ui = {
     education: 'Educación y Certificaciones',
     contact: 'Contacto'
   },
-  // Etiqueta corta que va sobre el título de cada sección
-  eyebrows: {
-    about: 'Perfil',
-    skills: 'Stack',
-    projects: 'Trabajo seleccionado',
-    experience: 'Trayectoria',
-    education: 'Formación',
-    contact: 'Hablemos'
-  },
   contact: {
     getInTouch: 'Ponte en contacto',
     description: 'Estoy abierto a nuevas oportunidades y colaboraciones en desarrollo web y de software.\nMe interesa participar en proyectos full stack, frontend, backend o iniciativas digitales donde pueda aportar valor.\nHablemos sobre tu próximo proyecto.',

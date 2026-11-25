@@ -2,7 +2,6 @@ import type { ServicesContent } from '../types'
 
 // Textos propuestos: ajústalos a lo que realmente ofreces a tus clientes.
 export const services: ServicesContent = {
-  eyebrow: 'Servicios',
   title: '¿En qué te puedo ayudar?',
   description: 'Trabajo con empresas y emprendedores que necesitan un producto web bien hecho, de la idea a producción.',
   ctaTitle: '¿Tienes un proyecto en mente?',

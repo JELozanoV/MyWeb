@@ -45,7 +45,7 @@ export default function Education() {
   return (
     <section id="education" className="section-padding">
       <div className="mx-auto max-w-6xl container-padding">
-        <SectionHeading eyebrow={ui.eyebrows.education} title={ui.sections.education} />
+        <SectionHeading title={ui.sections.education} />
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           <Reveal>

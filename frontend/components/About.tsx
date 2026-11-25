@@ -8,7 +8,7 @@ export default function About() {
   return (
     <section id="about" className="section-padding">
       <div className="mx-auto max-w-6xl container-padding">
-        <SectionHeading eyebrow={ui.eyebrows.about} title={ui.sections.about} />
+        <SectionHeading title={ui.sections.about} />
 
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
           <Reveal>
@@ -20,7 +20,7 @@ export default function About() {
               // Índice como clave: la etiqueta cambia con el idioma y remontaría la tarjeta
               <RevealItem key={index}>
                 <div className="card !p-6">
-                  <p className="eyebrow relative">{item.label}</p>
+                  <p className="relative text-sm font-medium text-accent-fg">{item.label}</p>
                   <p className="relative mt-2 font-display text-xl font-semibold text-fg">{item.value}</p>
                   <p className="relative mt-1 text-sm">{item.detail}</p>
                 </div>

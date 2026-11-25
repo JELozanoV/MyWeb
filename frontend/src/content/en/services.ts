@@ -2,7 +2,6 @@ import type { ServicesContent } from '../types'
 
 // Proposed copy: adjust it to what you actually offer your clients.
 export const services: ServicesContent = {
-  eyebrow: 'Services',
   title: 'How can I help you?',
   description: 'I work with companies and founders who need a well-built web product, from idea to production.',
   ctaTitle: 'Have a project in mind?',
