@@ -3,53 +3,65 @@
 @tailwind utilities;
 
 /*
- * Tokens de color (tripletas RGB para poder usar opacidad en Tailwind:
- * `bg-accent/20`). `:root` es el tema claro y `.dark` el oscuro.
+ * Paleta teal de marca:
+ *   c1 #CFF0EA  c2 #88C9C4  c3 #3E9B94  c4 #20666B  c5 #0C3B45
+ * Tokens en tripletas RGB para poder usar opacidad en Tailwind (`bg-accent/20`).
+ * `:root` es el tema claro y `.dark` el oscuro (el sitio es oscuro primero).
+ * Contrastes verificados (WCAG AA): fg y muted ≥ 4.5:1 sobre bg, surface y surface-2.
  */
 :root {
-  --bg: 250 250 252;
+  --bg: 243 250 248;          /* tinte de c1 */
   --surface: 255 255 255;
-  --surface-2: 243 243 248;
-  --line: 226 226 236;
-  --fg: 17 17 24;
-  --muted: 85 85 104;
-  --accent: 106 70 245;
-  --accent-2: 47 107 235;
-  --accent-fg: 91 63 224;
-  --grad-from: #5b3fe0;
-  --grad-to: #2563eb;
-  --grid-line: rgb(17 17 24 / 0.05);
-  --halo-opacity: 0.16;
+  --surface-2: 207 240 234;   /* c1 */
+  --line: 185 220 215;
+  --fg: 12 59 69;             /* c5 */
+  --muted: 71 106 109;
+  --accent: 62 155 148;       /* c3: solo rellenos y bordes, no texto */
+  --accent-2: 136 201 196;    /* c2 */
+  --accent-fg: 32 102 107;    /* c4: acento legible como texto */
+  --btn-bg: 32 102 107;       /* c4 con texto blanco: 6.6:1 */
+  --btn-fg: 255 255 255;
+  --grad-from: #3e9b94;
+  --grad-to: #0c3b45;
+  /* Colores del logo animado (HeroLogo, Navbar) */
+  --logo-from: #3e9b94;
+  --logo-to: #0c3b45;
+  --glow-opacity: 0.22;
 }
 
 .dark {
-  --bg: 10 10 15;
-  --surface: 18 18 26;
-  --surface-2: 27 27 39;
-  --line: 38 38 52;
-  --fg: 237 237 242;
-  --muted: 160 160 178;
-  --accent: 124 92 255;
-  --accent-2: 59 130 246;
-  --accent-fg: 169 150 255;
-  --grad-from: #a996ff;
-  --grad-to: #60a5fa;
-  --grid-line: rgb(255 255 255 / 0.045);
-  --halo-opacity: 0.28;
+  --bg: 6 42 49;              /* más profundo que c5 */
+  --surface: 12 59 69;        /* c5 */
+  --surface-2: 17 74 85;
+  --line: 32 102 107;         /* c4 */
+  --fg: 230 246 243;
+  --muted: 157 189 185;
+  --accent: 62 155 148;       /* c3 */
+  --accent-2: 32 102 107;     /* c4 */
+  --accent-fg: 136 201 196;   /* c2 */
+  --btn-bg: 136 201 196;      /* c2 con texto oscuro: 8.1:1 */
+  --btn-fg: 6 42 49;
+  --grad-from: #cff0ea;
+  --grad-to: #3e9b94;
+  --logo-from: #cff0ea;
+  --logo-to: #3e9b94;
+  --glow-opacity: 0.45;
 }
 
 @layer base {
   body {
     @apply bg-bg text-fg;
-    line-height: 1.7;
+    line-height: 1.65;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
+  /* Archivo ancho (eje wdth) para los titulares */
   h1, h2, h3, h4, h5, h6 {
-    @apply font-display font-semibold text-fg;
-    line-height: 1.15;
-    letter-spacing: -0.025em;
+    @apply font-display font-bold text-fg;
+    font-stretch: 112%;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
   }
 
   p {
@@ -110,25 +122,44 @@
     color: transparent;
   }
 
-  .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium transition-all duration-200;
+  /* Inclinación del logo (-10°): la firma visual, solo en el logo y el titular del hero */
+  .slant {
+    transform: skewX(-10deg);
   }
 
-  /* Los tonos del degradado dan contraste AA con texto blanco */
+  /* Titular extra ancho */
+  .type-wide {
+    font-stretch: 125%;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium;
+    transition:
+      transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  .btn:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  /* Botón sólido: c2 sobre fondo oscuro, c4 sobre fondo claro */
   .btn-primary {
-    @apply btn text-white;
-    background-image: linear-gradient(100deg, #6a46f5, #2f6beb);
-    box-shadow: 0 8px 30px -8px rgb(var(--accent) / 0.6);
+    @apply btn font-semibold;
+    background-color: rgb(var(--btn-bg));
+    color: rgb(var(--btn-fg));
   }
 
   .btn-primary:hover {
-    box-shadow: 0 12px 40px -6px rgb(var(--accent) / 0.8);
-    filter: brightness(1.1);
+    background-color: rgb(var(--btn-bg) / 0.88);
+    box-shadow: 0 10px 32px -12px rgb(var(--accent) / 0.7);
   }
 
   .btn-primary:disabled {
     @apply opacity-60;
-    filter: none;
   }
 
   .btn-secondary {
@@ -137,7 +168,7 @@
 
   .btn-secondary:hover {
     @apply bg-surface-2;
-    border-color: rgb(var(--accent) / 0.5);
+    border-color: rgb(var(--accent));
   }
 
   .btn-ghost {
@@ -151,7 +182,7 @@
   /* Tarjeta base. `--mouse-x/y` los actualiza TiltCard para el brillo. */
   .card {
     @apply relative overflow-hidden rounded-2xl border border-line bg-surface p-6 md:p-8;
-    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    transition: border-color 0.3s ease;
   }
 
   .card::before {
@@ -163,14 +194,13 @@
     transition: opacity 0.3s ease;
     background: radial-gradient(
       420px circle at var(--mouse-x, 50%) var(--mouse-y, 0%),
-      rgb(var(--accent) / 0.16),
+      rgb(var(--accent) / 0.14),
       transparent 60%
     );
   }
 
   .card:hover {
-    border-color: rgb(var(--accent) / 0.45);
-    box-shadow: 0 20px 60px -30px rgb(var(--accent) / 0.55);
+    border-color: rgb(var(--accent) / 0.6);
   }
 
   .card:hover::before {
@@ -207,12 +237,8 @@
     box-shadow: 0 0 26px -6px var(--brand);
   }
 
-  .eyebrow {
-    @apply font-mono text-xs uppercase tracking-[0.2em] text-accent-fg;
-  }
-
   .section-padding {
-    @apply py-12 md:py-16 lg:py-20;
+    @apply py-14 md:py-20 lg:py-24;
   }
 
   .container-padding {
@@ -220,17 +246,19 @@
   }
 
   .input {
-    @apply w-full rounded-xl border border-line bg-bg px-4 py-3 text-fg transition-colors;
+    @apply w-full rounded-xl border bg-bg px-4 py-3 text-fg transition-colors;
+    /* Borde de campo con 3:1 sobre el fondo (componente de interfaz) */
+    border-color: rgb(var(--muted) / 0.55);
   }
 
   .input::placeholder {
-    color: rgb(var(--muted) / 0.7);
+    color: rgb(var(--muted) / 0.8);
   }
 
   .input:focus {
     outline: none;
     border-color: rgb(var(--accent));
-    box-shadow: 0 0 0 3px rgb(var(--accent) / 0.25);
+    box-shadow: 0 0 0 3px rgb(var(--accent) / 0.3);
   }
 
   /* Cinta infinita: el contenido va duplicado y se desplaza la mitad */
@@ -253,48 +281,23 @@
   .marquee-reverse .marquee-track {
     animation-direction: reverse;
   }
-
-  /* Órbitas alrededor del logo del hero (HeroLogo.tsx) */
-  .orbit-ring {
-    position: relative;
-    border-radius: 9999px;
-    border: 1.5px dashed rgb(139 109 255 / 0.6);
-  }
-
-  .orbit-dot {
-    position: absolute;
-    top: -5px;
-    left: 50%;
-    width: 10px;
-    height: 10px;
-    margin-left: -5px;
-    border-radius: 9999px;
-    background: #8b6dff;
-    box-shadow: 0 0 16px 4px rgb(124 92 255 / 0.7);
-  }
 }
 
-/* Fondo fijo: rejilla tenue + halos de color */
-.site-bg-grid {
-  background-image:
-    linear-gradient(var(--grid-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 100%);
-}
-
-.site-bg-halo {
+/* Fondo fijo: un solo brillo teal estático arriba */
+.site-glow {
   position: absolute;
+  left: 50%;
+  top: -35vmax;
+  width: 110vmax;
+  height: 70vmax;
+  transform: translateX(-50%);
   border-radius: 9999px;
-  opacity: var(--halo-opacity);
-  will-change: transform;
+  opacity: var(--glow-opacity);
+  background: radial-gradient(closest-side, rgb(var(--accent-2)), transparent);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .marquee-track,
-  .animate-orbit,
-  .site-bg-halo,
   .animate-word-rise,
   .animate-fade-up,
   .animate-pulse-dot {

@@ -17,8 +17,8 @@ export default function Hero() {
           {/* Disponibilidad */}
           <div className="animate-fade-up inline-flex items-center gap-2.5 rounded-full border border-line bg-surface/70 px-4 py-1.5 text-sm text-muted backdrop-blur">
             <span className="relative flex h-2 w-2">
-              <span className="absolute inset-0 rounded-full bg-emerald-400 animate-pulse-dot" />
-              <span className="relative h-2 w-2 rounded-full bg-emerald-400" />
+              <span className="absolute inset-0 rounded-full bg-accent animate-pulse-dot" />
+              <span className="relative h-2 w-2 rounded-full bg-accent" />
             </span>
             {hero.badge}
           </div>
