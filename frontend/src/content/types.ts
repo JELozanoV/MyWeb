@@ -38,7 +38,6 @@ export interface ServiceItem {
 }
 
 export interface ServicesContent {
-  eyebrow: string;
   title: string;
   description: string;
   /** Bloque de cierre de la sección: título, texto y botón */

@@ -1,6 +1,5 @@
 import { motion } from 'motion/react';
 import { TechIcon, hasTechIcon, getTechBrandColor } from '../src/utils/getTechIcon';
-import { useTheme } from '../src/context/ThemeContext';
 
 interface TechBadgeProps {
   name: string;
@@ -13,13 +12,11 @@ const BLACKS = ['#181717', '#000000', '#1a1a1a', 'black'];
 
 /** Insignia de tecnología: ícono con su color de marca + nombre siempre visible. */
 export default function TechBadge({ name, level, iconKey }: TechBadgeProps) {
-  const { theme } = useTheme();
   const rawBrandColor = getTechBrandColor(iconKey).toLowerCase();
-  // Las marcas blancas o negras se invierten según el tema para que no desaparezcan
+  // Las marcas blancas o negras toman el color del texto del bloque (claro u oscuro)
+  // para no desaparecer sobre el fondo
   const brandColor =
-    WHITES.includes(rawBrandColor) && theme === 'light' ? '#1a1a1a' :
-    BLACKS.includes(rawBrandColor) && theme === 'dark' ? '#ffffff' :
-    rawBrandColor;
+    WHITES.includes(rawBrandColor) || BLACKS.includes(rawBrandColor) ? 'rgb(var(--fg))' : rawBrandColor;
   const isDisabled = level !== 'production';
 
   return (

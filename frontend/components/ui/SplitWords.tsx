@@ -4,7 +4,7 @@ import { useRevealed } from './Reveal';
 
 interface SplitWordsProps {
   text: string;
-  /** Clase extra para cada palabra (p. ej. `text-gradient`) */
+  /** Clase extra para cada palabra (p. ej. un color) */
   wordClassName?: string;
   /** Retraso inicial en segundos */
   delay?: number;

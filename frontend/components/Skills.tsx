@@ -2,7 +2,6 @@ import { useContent } from '../src/hooks/useContent';
 import { TechIcon } from '../src/utils/getTechIcon';
 import TechBadge from './TechBadge';
 import SectionHeading from './ui/SectionHeading';
-import TiltCard from './ui/TiltCard';
 import Marquee from './ui/Marquee';
 import { RevealGroup, RevealItem } from './ui/Reveal';
 
@@ -12,40 +11,38 @@ interface Tech {
   iconKey: string;
 }
 
-interface BentoCellProps {
+interface RouteProps {
   title: string;
   techs: Tech[];
   description?: string;
-  /** Celda destacada con el degradado de marca */
+  /** Ruta destacada (fondo propio) */
   featured?: boolean;
-  /** Clases de tamaño dentro de la rejilla (col-span) */
-  className: string;
 }
 
-function BentoCell({ title, techs, description, featured = false, className }: BentoCellProps) {
+/**
+ * Una "ruta" del stack, a la manera de las rutas de aprendizaje de Platzi:
+ * el nombre del área a la izquierda y sus tecnologías en orden, unidas por un
+ * trazo, a la derecha.
+ */
+function Route({ title, techs, description, featured = false }: RouteProps) {
   return (
-    <RevealItem className={className}>
-      <TiltCard className="h-full">
-        {featured && (
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0"
-            style={{
-              background:
-                'linear-gradient(135deg, rgb(var(--accent) / 0.22), transparent 55%, rgb(var(--accent-2) / 0.16))',
-            }}
-          />
-        )}
-        <div className="relative">
-          <h3 className="mb-5 text-xl font-semibold">{title}</h3>
-          {description && <p className="mb-5 text-sm">{description}</p>}
-          <div className="flex flex-wrap gap-2">
-            {techs.map((tech) => (
-              <TechBadge key={tech.name} name={tech.name} level={tech.level} iconKey={tech.iconKey} />
-            ))}
-          </div>
-        </div>
-      </TiltCard>
+    <RevealItem
+      className={`grid gap-5 py-8 md:grid-cols-[15rem_1fr] md:gap-10 ${
+        featured ? 'mt-4 border-l-4 border-accent-fg bg-surface-2 px-6 md:px-10' : 'border-t border-line'
+      }`}
+    >
+      <div>
+        <h3 className="text-3xl uppercase md:text-4xl">{title}</h3>
+        {description && <p className="mt-3 text-sm">{description}</p>}
+      </div>
+      <ul className="flex flex-wrap items-center gap-y-3 self-center">
+        {techs.map((tech, index) => (
+          <li key={tech.name} className="flex items-center">
+            {index > 0 && <span aria-hidden className="mx-1.5 h-px w-4 bg-fg/40 md:w-6" />}
+            <TechBadge name={tech.name} level={tech.level} iconKey={tech.iconKey} />
+          </li>
+        ))}
+      </ul>
     </RevealItem>
   );
 }
@@ -62,27 +59,21 @@ export default function Skills() {
     techs.map((tech) => (
       <span key={tech.iconKey} className="mx-7 flex items-center gap-3 text-muted">
         <TechIcon iconKey={tech.iconKey} size={24} />
-        <span className="font-display text-lg font-medium">{tech.name}</span>
+        <span className="font-display text-xl font-bold uppercase">{tech.name}</span>
       </span>
     ));
 
   return (
     <section id="skills" className="section-padding">
       <div className="mx-auto max-w-6xl container-padding">
-        <SectionHeading eyebrow={ui.eyebrows.skills} title={ui.sections.skills} />
+        <SectionHeading title={ui.sections.skills} />
 
-        <RevealGroup className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-6">
-          <BentoCell title={skills.frontendTitle} techs={skills.frontend} className="lg:col-span-2" />
-          <BentoCell title={skills.toolsTitle} techs={skills.tools} className="lg:col-span-2" />
-          <BentoCell
-            title={skills.aiTitle}
-            techs={skills.ai}
-            description={skills.aiDescription}
-            featured
-            className="md:col-span-2 lg:col-span-2"
-          />
-          <BentoCell title={skills.backendTitle} techs={skills.backend} className="lg:col-span-3" />
-          <BentoCell title={skills.databaseTitle} techs={skills.database} className="lg:col-span-3" />
+        <RevealGroup>
+          <Route title={skills.frontendTitle} techs={skills.frontend} />
+          <Route title={skills.backendTitle} techs={skills.backend} />
+          <Route title={skills.databaseTitle} techs={skills.database} />
+          <Route title={skills.toolsTitle} techs={skills.tools} />
+          <Route title={skills.aiTitle} techs={skills.ai} description={skills.aiDescription} featured />
         </RevealGroup>
       </div>
 

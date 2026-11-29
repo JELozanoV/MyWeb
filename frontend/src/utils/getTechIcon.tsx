@@ -72,10 +72,11 @@ const brandColorMap: Record<string, string> = {
 
 export const hasTechIcon = (iconKey: string): boolean => iconKey in iconMap;
 
-// Renderiza el ícono de la tecnología (o nada si no existe en iconMap)
+// Renderiza el ícono de la tecnología (o nada si no existe en iconMap).
+// Es decorativo: siempre va junto al nombre, así que se oculta a lectores de pantalla.
 export function TechIcon({ iconKey, ...props }: TechIconProps & { iconKey: string }) {
   const Icon = iconMap[iconKey];
-  return Icon ? <Icon {...props} /> : null;
+  return Icon ? <Icon aria-hidden {...props} /> : null;
 }
 
 export const getTechBrandColor = (iconKey: string): string => {

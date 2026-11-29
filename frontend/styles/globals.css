@@ -3,58 +3,81 @@
 @tailwind utilities;
 
 /*
- * Tokens de color (tripletas RGB para poder usar opacidad en Tailwind:
- * `bg-accent/20`). `:root` es el tema claro y `.dark` el oscuro.
+ * Paleta de marca:
+ *   neón #5AF98E  bosque #357209  granate #4C190F  salvia #B6BCA0  niebla #97B7BF
+ *   + negro y blanco como base.
+ * Dirección editorial (referencia de estilo: tipografía condensada, botones
+ * inclinados, menú en franjas). La base es blanco/negro y el neón es el único
+ * acento que salta.
+ *
+ * No hay selector de tema: el sitio alterna bloques claros y oscuros.
+ * `:root` define los tokens claros; cualquier elemento con la clase `dark`
+ * (menú, hero, secciones negras, footer) redefine los tokens para su subárbol.
+ * Tokens en tripletas RGB para poder usar opacidad en Tailwind (`bg-accent/20`).
+ *
+ * Contrastes (WCAG AA): fg y muted ≥ 4.5:1 sobre bg, surface y surface-2.
+ * En claro el neón no se lee como texto (1.4:1): el texto de acento usa el
+ * verde bosque (5.9:1 sobre blanco). En oscuro el neón sí (14:1 sobre negro).
  */
 :root {
-  --bg: 250 250 252;
+  --bg: 255 255 255;
   --surface: 255 255 255;
-  --surface-2: 243 243 248;
-  --line: 226 226 236;
-  --fg: 17 17 24;
-  --muted: 85 85 104;
-  --accent: 106 70 245;
-  --accent-2: 47 107 235;
-  --accent-fg: 91 63 224;
-  --grad-from: #5b3fe0;
-  --grad-to: #2563eb;
-  --grid-line: rgb(17 17 24 / 0.05);
-  --halo-opacity: 0.16;
-  /* Colores del logo animado del hero: los de marca, iguales en ambos temas */
-  --logo-from: #8b6dff;
-  --logo-to: #3b82f6;
+  --surface-2: 238 240 232;   /* tinte de salvia */
+  --line: 220 223 210;
+  --fg: 10 10 10;
+  --muted: 74 79 66;          /* salvia oscurecida: 8.4:1 sobre blanco */
+  --accent: 90 249 142;       /* neón: solo rellenos y bordes en claro */
+  --accent-2: 151 183 191;    /* niebla */
+  --accent-fg: 53 114 9;      /* bosque: acento legible como texto */
+  --btn-bg: 90 249 142;       /* neón con texto negro */
+  --btn-fg: 10 10 10;
+  --btn-bg-hover: 10 10 10;   /* hover: se invierte a negro con texto neón */
+  --btn-fg-hover: 90 249 142;
+  /* Colores del logo animado (HeroLogo) */
+  --logo-from: #357209;
+  --logo-to: #0a0a0a;
+  color-scheme: light;
 }
 
 .dark {
-  --bg: 10 10 15;
-  --surface: 18 18 26;
-  --surface-2: 27 27 39;
-  --line: 38 38 52;
-  --fg: 237 237 242;
-  --muted: 160 160 178;
-  --accent: 124 92 255;
-  --accent-2: 59 130 246;
-  --accent-fg: 169 150 255;
-  --grad-from: #a996ff;
-  --grad-to: #60a5fa;
-  --grid-line: rgb(255 255 255 / 0.045);
-  --halo-opacity: 0.28;
-  --logo-from: #8b6dff;
-  --logo-to: #3b82f6;
+  --bg: 10 10 10;
+  --surface: 21 21 21;
+  --surface-2: 32 32 32;
+  --line: 48 48 48;
+  --fg: 255 255 255;
+  --muted: 182 188 160;       /* salvia: 8.3:1 sobre surface-2 */
+  --accent: 90 249 142;
+  --accent-2: 151 183 191;
+  --accent-fg: 90 249 142;    /* neón: 14:1 sobre negro */
+  --btn-bg: 90 249 142;
+  --btn-fg: 10 10 10;
+  --btn-bg-hover: 255 255 255;
+  --btn-fg-hover: 10 10 10;
+  --logo-from: #5af98e;
+  --logo-to: #357209;
+  color-scheme: dark;
+  background-color: rgb(var(--bg));
+  color: rgb(var(--fg));
 }
 
 @layer base {
   body {
     @apply bg-bg text-fg;
-    line-height: 1.7;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
+  /* Títulos condensados y compactos; h1/h2 en mayúsculas como un cartel */
   h1, h2, h3, h4, h5, h6 {
-    @apply font-display font-semibold text-fg;
-    line-height: 1.15;
-    letter-spacing: -0.025em;
+    @apply font-display font-bold text-fg;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+
+  h1, h2 {
+    @apply font-extrabold uppercase;
+    letter-spacing: -0.005em;
   }
 
   p {
@@ -62,13 +85,13 @@
   }
 
   ::selection {
-    background: rgb(var(--accent) / 0.35);
+    background: rgb(var(--accent));
+    color: #0a0a0a;
   }
 
   :focus-visible {
     outline: 2px solid rgb(var(--accent-fg));
     outline-offset: 3px;
-    border-radius: 6px;
   }
 
   ::-webkit-scrollbar {
@@ -76,110 +99,120 @@
   }
 
   ::-webkit-scrollbar-track {
-    background: transparent;
+    background: #0a0a0a;
   }
 
   ::-webkit-scrollbar-thumb {
-    background: rgb(var(--line));
-    border-radius: 9999px;
+    background: #303030;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: rgb(var(--muted) / 0.6);
-  }
-}
-
-/* Transición suave de tema: aplica solo durante el toggle */
-.theme-transition *,
-.theme-transition *::before,
-.theme-transition *::after {
-  transition-property: background-color, border-color, color, fill, stroke;
-  transition-duration: 0.5s;
-  transition-timing-function: ease;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .theme-transition *,
-  .theme-transition *::before,
-  .theme-transition *::after {
-    transition: none;
+    background: #5af98e;
   }
 }
 
 @layer components {
-  /* Texto con el degradado de marca */
-  .text-gradient {
-    background-image: linear-gradient(100deg, var(--grad-from), var(--grad-to));
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+  /* Inclinación del logo (-10°): la firma visual. Se repite en el logo, el
+     titular del hero y la forma de los botones. */
+  .slant {
+    transform: skewX(-10deg);
   }
 
+  /* Rótulo de interfaz: semicondensada, mayúsculas y con aire (menú, botones, metadatos) */
+  .label {
+    @apply font-ui text-[0.8125rem] font-semibold uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  /*
+   * Botón paralelogramo: el fondo es un ::before inclinado -10° para que el
+   * texto quede recto. El contorno de foco sigue siendo el rectángulo del botón.
+   */
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium transition-all duration-200;
+    @apply label relative isolate inline-flex items-center justify-center gap-2 px-7 py-3.5;
+    color: var(--btn-text);
+    transition: color 0.18s ease, transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  /* Los tonos del degradado dan contraste AA con texto blanco */
+  .btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    transform: skewX(-10deg);
+    background: var(--btn-fill, transparent);
+    border: var(--btn-border, 0 solid transparent);
+    transition: background-color 0.18s ease, border-color 0.18s ease;
+  }
+
+  .btn:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
   .btn-primary {
-    @apply btn text-white;
-    background-image: linear-gradient(100deg, #6a46f5, #2f6beb);
-    box-shadow: 0 8px 30px -8px rgb(var(--accent) / 0.6);
+    @apply btn;
+    --btn-fill: rgb(var(--btn-bg));
+    --btn-text: rgb(var(--btn-fg));
   }
 
-  .btn-primary:hover {
-    box-shadow: 0 12px 40px -6px rgb(var(--accent) / 0.8);
-    filter: brightness(1.1);
+  .btn-primary:hover:not(:disabled) {
+    --btn-fill: rgb(var(--btn-bg-hover));
+    --btn-text: rgb(var(--btn-fg-hover));
   }
 
   .btn-primary:disabled {
     @apply opacity-60;
-    filter: none;
   }
 
+  /* Contorno inclinado; al pasar el cursor se rellena con el color del texto */
   .btn-secondary {
-    @apply btn border border-line bg-surface text-fg;
+    @apply btn;
+    --btn-border: 2px solid rgb(var(--fg));
+    --btn-text: rgb(var(--fg));
   }
 
   .btn-secondary:hover {
-    @apply bg-surface-2;
-    border-color: rgb(var(--accent) / 0.5);
+    --btn-fill: rgb(var(--fg));
+    --btn-text: rgb(var(--bg));
   }
 
+  /* Enlace de texto con subrayado de acento */
   .btn-ghost {
-    @apply btn px-4 text-muted;
+    @apply label inline-flex items-center gap-2 py-3.5 text-fg underline decoration-accent decoration-2 underline-offset-[6px];
+    transition: color 0.18s ease;
   }
 
   .btn-ghost:hover {
-    @apply text-fg;
+    @apply text-accent-fg;
   }
 
-  /* Tarjeta base. `--mouse-x/y` los actualiza TiltCard para el brillo. */
+  /* Tarjeta base: esquinas rectas y filete fino, sin sombra ni brillo */
   .card {
-    @apply relative overflow-hidden rounded-2xl border border-line bg-surface p-6 md:p-8;
-    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    @apply relative border border-line bg-surface p-6 md:p-8;
   }
 
-  .card::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.3s ease;
-    background: radial-gradient(
-      420px circle at var(--mouse-x, 50%) var(--mouse-y, 0%),
-      rgb(var(--accent) / 0.16),
-      transparent 60%
-    );
+  /* Tarjeta que es un enlace: el filete se vuelve del color del texto */
+  .card-link {
+    @apply card;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
   }
 
-  .card:hover {
-    border-color: rgb(var(--accent) / 0.45);
-    box-shadow: 0 20px 60px -30px rgb(var(--accent) / 0.55);
+  .card-link:hover {
+    @apply border-fg bg-surface-2;
   }
 
-  .card:hover::before {
-    opacity: 1;
+  /*
+   * Retícula de filete compartido: las celdas se separan por líneas de 1px
+   * (el fondo del contenedor asoma por el gap), como una página de cómic.
+   * Cada celda lleva bg-bg o bg-surface.
+   */
+  .rule-grid {
+    @apply grid gap-px border border-line bg-line;
+  }
+
+  /* Bloque de ícono: cuadrado neón con el ícono en negro, igual en todo el sitio */
+  .icon-block {
+    @apply flex h-12 w-12 shrink-0 items-center justify-center bg-brand-neon text-brand-ink;
   }
 
   /* Tarjeta de proyecto: en pantallas bajas (portátiles de 13", celular en
@@ -198,44 +231,65 @@
   }
 
   .chip {
-    @apply inline-flex items-center rounded-full border border-line bg-surface-2 px-3 py-1 text-xs font-medium text-muted;
+    @apply label inline-flex items-center border border-line bg-surface-2 px-2.5 py-1 text-[0.6875rem] text-muted;
   }
 
   /* Insignia de tecnología: --brand lo pone TechBadge con el color de marca */
   .tech-badge {
-    @apply inline-flex items-center gap-2 rounded-xl border border-line bg-surface-2 px-3 py-2 text-sm font-medium text-fg;
-    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    @apply inline-flex items-center gap-2 border border-line bg-surface-2 px-3 py-2 text-sm font-medium text-fg;
+    transition: border-color 0.25s ease;
   }
 
   .tech-badge:hover {
     border-color: var(--brand);
-    box-shadow: 0 0 26px -6px var(--brand);
-  }
-
-  .eyebrow {
-    @apply font-mono text-xs uppercase tracking-[0.2em] text-accent-fg;
   }
 
   .section-padding {
-    @apply py-12 md:py-16 lg:py-20;
+    @apply py-14 md:py-20 lg:py-24;
   }
 
   .container-padding {
     @apply px-6 md:px-10;
   }
 
+  /* Va después de .section-padding para ganarle el padding superior */
+  /*
+   * Corte diagonal superior de las secciones negras: el borde sube hacia la
+   * derecha y el blanco de la sección anterior asoma en el triángulo.
+   */
+  .cut-top {
+    --cut: 4vw;
+    clip-path: polygon(0 var(--cut), 100% 0, 100% 100%, 0 100%);
+    padding-top: calc(var(--cut) + 3.5rem);
+  }
+
+  @media (min-width: 768px) {
+    .cut-top {
+      --cut: 3vw;
+      padding-top: calc(var(--cut) + 5rem);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .cut-top {
+      padding-top: calc(var(--cut) + 6rem);
+    }
+  }
+
   .input {
-    @apply w-full rounded-xl border border-line bg-bg px-4 py-3 text-fg transition-colors;
+    @apply w-full border bg-bg px-4 py-3 text-fg transition-colors;
+    /* Borde de campo con 3:1 sobre el fondo (componente de interfaz) */
+    border-color: rgb(var(--muted) / 0.55);
   }
 
   .input::placeholder {
-    color: rgb(var(--muted) / 0.7);
+    color: rgb(var(--muted) / 0.8);
   }
 
   .input:focus {
     outline: none;
-    border-color: rgb(var(--accent));
-    box-shadow: 0 0 0 3px rgb(var(--accent) / 0.25);
+    border-color: rgb(var(--fg));
+    box-shadow: inset 0 -3px 0 rgb(var(--accent));
   }
 
   /* Cinta infinita: el contenido va duplicado y se desplaza la mitad */
@@ -260,21 +314,74 @@
   }
 }
 
-/* Fondo fijo: rejilla tenue + halos de color */
-.site-bg-grid {
-  background-image:
-    linear-gradient(var(--grid-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 100%);
+/*
+ * Logo del hero (HeroLogo.tsx): pasada de velocidad. Es CSS para que se pinte
+ * antes de hidratar y no pierda cuadros mientras la página carga. Solo anima
+ * transform y opacity. Los retrasos de cada pieza van en línea en el componente.
+ * Curva: la misma ease-out fuerte de fade-up y word-rise.
+ */
+.logo-letter {
+  animation: logo-pass 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.site-bg-halo {
-  position: absolute;
-  border-radius: 9999px;
-  opacity: var(--halo-opacity);
-  will-change: transform;
+/* Llega rápido, se pasa 5 unidades y vuelve: el frenazo con rebote */
+@keyframes logo-pass {
+  0% { transform: translateX(-170px); opacity: 0; }
+  15% { opacity: 1; }
+  72% { transform: translateX(5px); }
+  100% { transform: translateX(0); }
+}
+
+/* Estela: copias estiradas que llegan con retraso y se recogen en la letra */
+.logo-ghost {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: right center;
+  animation: logo-trail 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes logo-trail {
+  0% { transform: translateX(-170px) scaleX(1.4); opacity: 0; }
+  12% { opacity: var(--ghost-opacity, 0.3); }
+  100% { transform: translateX(0) scaleX(1); opacity: 0; }
+}
+
+/* Destello único de las facetas al frenar */
+.logo-facet {
+  opacity: 0.35;
+  animation: logo-facet 600ms ease-out both;
+}
+
+@keyframes logo-facet {
+  0% { opacity: 0; }
+  30% { opacity: 0.95; }
+  100% { opacity: 0.35; }
+}
+
+/* Líneas de velocidad que cruzan detrás y se desvanecen */
+.logo-speed-line {
+  fill: rgb(var(--accent));
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: logo-speed 750ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes logo-speed {
+  0% { transform: translateX(-60px) scaleX(0.3); opacity: 0; }
+  25% { opacity: 0.9; }
+  100% { transform: translateX(130px) scaleX(1); opacity: 0; }
+}
+
+/* Sombra desplazada (número de carrera): aparece cuando el logo ya frenó */
+.logo-shadow {
+  fill: rgb(var(--accent));
+  opacity: 0.3;
+  animation: logo-fade 500ms ease-out 1000ms both;
+}
+
+@keyframes logo-fade {
+  from { opacity: 0; }
 }
 
 /*
@@ -361,7 +468,6 @@
   }
 
   .marquee-track,
-  .site-bg-halo,
   .animate-word-rise,
   .animate-fade-up,
   .animate-pulse-dot {

@@ -109,7 +109,7 @@ export default function ContactForm() {
   return (
     <form onSubmit={handleSubmit} noValidate>
       <div className="mb-6">
-        <label htmlFor="name" className="block text-sm font-medium text-fg mb-2">
+        <label htmlFor="name" className="label mb-2 block text-fg">
           {form.name}
         </label>
         <input
@@ -127,7 +127,7 @@ export default function ContactForm() {
         {errors.name && <p className="text-red-600 dark:text-red-400 text-sm mt-1">{errors.name}</p>}
       </div>
       <div className="mb-6">
-        <label htmlFor="email" className="block text-sm font-medium text-fg mb-2">
+        <label htmlFor="email" className="label mb-2 block text-fg">
           {form.email}
         </label>
         <input
@@ -145,7 +145,7 @@ export default function ContactForm() {
         {errors.email && <p className="text-red-600 dark:text-red-400 text-sm mt-1">{errors.email}</p>}
       </div>
       <div className="mb-6">
-        <label htmlFor="subject" className="block text-sm font-medium text-fg mb-2">
+        <label htmlFor="subject" className="label mb-2 block text-fg">
           {form.subject}
         </label>
         <input
@@ -162,7 +162,7 @@ export default function ContactForm() {
         {errors.subject && <p className="text-red-600 dark:text-red-400 text-sm mt-1">{errors.subject}</p>}
       </div>
       <div className="mb-6">
-        <label htmlFor="message" className="block text-sm font-medium text-fg mb-2">
+        <label htmlFor="message" className="label mb-2 block text-fg">
           {form.message}
         </label>
         <textarea
@@ -179,15 +179,14 @@ export default function ContactForm() {
         {errors.message && <p className="text-red-600 dark:text-red-400 text-sm mt-1">{errors.message}</p>}
       </div>
       <motion.button
-        whileHover={{ scale: 1.02 }}
         whileTap={{ scale: 0.98 }}
         type="submit"
         disabled={isSubmitting}
-        className="btn-primary w-full py-3.5 text-base"
+        className="btn-primary w-full"
       >
         {isSubmitting ? (
           <div className="flex items-center">
-            <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin mr-2"></div>
+            <div aria-hidden className="mr-2 h-4 w-4 animate-spin border-2 border-current border-t-transparent"></div>
             {form.submitting}
           </div>
         ) : (
@@ -199,10 +198,10 @@ export default function ContactForm() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.35 }}
-          className="mt-4 rounded-2xl border border-green-500/30 bg-green-500/10 px-4 py-4 text-center"
+          className="mt-4 border border-accent bg-accent/10 px-4 py-4 text-center"
           role="status"
         >
-          <p className="text-green-700 dark:text-green-400 text-base font-medium">{form.success}</p>
+          <p className="text-base font-medium text-accent-fg">{form.success}</p>
           <button
             type="button"
             onClick={() => setSubmitted(false)}

@@ -9,21 +9,13 @@ export default function Contact() {
   const { personal, ui } = useContent();
 
   return (
-    <section id="contact" className="section-padding relative overflow-hidden">
-      {/* Halo de cierre */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[70%]"
-        style={{
-          background: 'radial-gradient(ellipse 60% 70% at 50% 100%, rgb(var(--accent) / 0.22), transparent)',
-        }}
-      />
+    <section id="contact" className="dark section-padding cut-top">
 
       <div className="relative mx-auto max-w-6xl container-padding">
-        <SectionHeading eyebrow={ui.eyebrows.contact} title={ui.sections.contact} />
+        <SectionHeading title={ui.sections.contact} />
 
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
-          <RevealGroup className="space-y-4" stagger={0.1}>
+          <RevealGroup className="space-y-3" stagger={0.1}>
             <RevealItem>
               <p className="mb-4 whitespace-pre-line text-base md:text-lg">{ui.contact.description}</p>
             </RevealItem>
@@ -57,10 +49,8 @@ export default function Contact() {
 
           <Reveal delay={0.1}>
             <div className="card">
-              <h3 className="relative mb-6 text-2xl font-semibold">{ui.contact.getInTouch}</h3>
-              <div className="relative">
-                <ContactForm />
-              </div>
+              <h3 className="mb-6 text-3xl uppercase">{ui.contact.getInTouch}</h3>
+              <ContactForm />
             </div>
           </Reveal>
         </div>

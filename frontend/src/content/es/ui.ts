@@ -7,15 +7,6 @@ export const ui = {
     education: 'Educación y Certificaciones',
     contact: 'Contacto'
   },
-  // Etiqueta corta que va sobre el título de cada sección
-  eyebrows: {
-    about: 'Perfil',
-    skills: 'Stack',
-    projects: 'Trabajo seleccionado',
-    experience: 'Trayectoria',
-    education: 'Formación',
-    contact: 'Hablemos'
-  },
   contact: {
     getInTouch: 'Ponte en contacto',
     description: 'Estoy abierto a nuevas oportunidades y colaboraciones en desarrollo web y de software.\nMe interesa participar en proyectos full stack, frontend, backend o iniciativas digitales donde pueda aportar valor.\nHablemos sobre tu próximo proyecto.',
@@ -39,8 +30,14 @@ export const ui = {
     viewCertificate: 'Ver certificado'
   },
   footer: {
-    madeWith: 'Hecho con',
-    by: 'por',
+    // Ficha de créditos (como la página de créditos de un cómic)
+    title: 'Créditos del sitio',
+    credits: {
+      design: 'Diseño y código',
+      builtWith: 'Construido con',
+      typeface: 'Tipografía',
+      updated: 'Actualizado'
+    },
     backToTop: 'Volver arriba'
   }
 }

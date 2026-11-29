@@ -19,7 +19,7 @@ function Logo({ src, alt, href, fill }: LogoProps) {
       alt={alt}
       width={56}
       height={56}
-      className={`h-12 w-12 rounded-xl border border-line md:h-14 md:w-14 ${
+      className={`h-12 w-12 border border-line md:h-14 md:w-14 ${
         fill ? 'object-cover' : 'bg-white object-contain p-1.5'
       }`}
     />
@@ -32,7 +32,7 @@ function Logo({ src, alt, href, fill }: LogoProps) {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="shrink-0 transition-transform duration-200 hover:scale-110"
+      className="shrink-0 transition-opacity duration-200 hover:opacity-75"
     >
       {image}
     </a>
@@ -45,26 +45,26 @@ export default function Education() {
   return (
     <section id="education" className="section-padding">
       <div className="mx-auto max-w-6xl container-padding">
-        <SectionHeading eyebrow={ui.eyebrows.education} title={ui.sections.education} />
+        <SectionHeading title={ui.sections.education} />
 
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-          <Reveal>
-            <div className="card h-full">
-              <h3 className="relative mb-8 text-xl font-semibold">{ui.education.certifications}</h3>
-              <ul className="relative space-y-7">
+        <div className="rule-grid grid-cols-1 lg:grid-cols-2">
+          <Reveal className="bg-bg">
+            <div className="h-full p-6 md:p-8">
+              <h3 className="mb-8 text-3xl uppercase">{ui.education.certifications}</h3>
+              <ul className="space-y-7">
                 {certifications.map((cert, index) => (
                   <li key={index} className="flex items-start gap-4">
                     {cert.logo && <Logo src={cert.logo} alt={cert.issuer} href={cert.logoUrl} fill={cert.logoFill} />}
                     <div className="min-w-0">
                       <h4 className="text-lg font-medium">{cert.name}</h4>
-                      <p className="font-medium text-accent-fg">{cert.issuer}</p>
-                      <p className="mt-1 font-mono text-xs text-muted">{cert.year}</p>
+                      <p className="label mt-1 text-accent-fg">{cert.issuer}</p>
+                      <p className="label mt-1 text-muted">{cert.year}</p>
                       {cert.url && (
                         <a
                           href={cert.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-accent-fg hover:underline"
+                          className="label mt-3 inline-flex items-center gap-1 text-fg underline decoration-accent decoration-2 underline-offset-4 hover:text-accent-fg"
                         >
                           {ui.education.viewCertificate}
                           <FiArrowUpRight size={14} />
@@ -77,16 +77,16 @@ export default function Education() {
             </div>
           </Reveal>
 
-          <Reveal delay={0.1}>
-            <div className="card h-full">
-              <h3 className="relative mb-8 text-xl font-semibold">{ui.education.education}</h3>
-              <ul className="relative space-y-7">
+          <Reveal delay={0.1} className="bg-bg">
+            <div className="h-full p-6 md:p-8">
+              <h3 className="mb-8 text-3xl uppercase">{ui.education.education}</h3>
+              <ul className="space-y-7">
                 {education.map((edu, index) => (
                   <li key={index} className="flex items-start gap-4">
                     {edu.logo && <Logo src={edu.logo} alt={edu.institution} href={edu.logoUrl} fill={edu.logoFill} />}
                     <div className="min-w-0">
                       <h4 className="text-lg font-medium">{edu.degree}</h4>
-                      <p className="font-medium text-accent-fg">{edu.institution}</p>
+                      <p className="label mt-1 text-accent-fg">{edu.institution}</p>
                       {edu.status === 'inProgress' && (
                         <span className="chip mt-3 border-accent/40 text-accent-fg">{ui.education.inProgress}</span>
                       )}
