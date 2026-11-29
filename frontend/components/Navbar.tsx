@@ -1,9 +1,8 @@
 import { useState } from 'react';
 import { AnimatePresence, motion, useScroll } from 'motion/react';
-import { FiSun, FiMoon, FiMenu, FiX } from 'react-icons/fi';
+import { FiArrowRight, FiMenu, FiX } from 'react-icons/fi';
 import { useLocale } from '../src/context/LocaleContext';
 import { useContent } from '../src/hooks/useContent';
-import { useTheme } from '../src/context/ThemeContext';
 import { useActiveSection } from '../src/hooks/useActiveSection';
 import { useScrollToSection } from '../src/hooks/useScrollToSection';
 import LogoMark from './ui/LogoMark';
@@ -13,14 +12,20 @@ import LogoMark from './ui/LogoMark';
 const NAV_SECTIONS = ['services', 'projects', 'skills', 'experience', 'about', 'education', 'contact'] as const;
 // Se observa también el hero para apagar el indicador al volver arriba
 const OBSERVED_SECTIONS = ['hero', ...NAV_SECTIONS] as const;
+const LOCALES = ['es', 'en'] as const;
 
-const controlBtnClass =
-  'inline-flex h-9 w-9 items-center justify-center rounded-full border border-line text-xs font-semibold text-muted transition-colors hover:bg-surface-2 hover:text-fg';
+// Celda de la franja superior: separada por filetes verticales
+const cellClass = 'label flex h-full items-center gap-2 px-4 transition-colors sm:px-5';
 
+/**
+ * Menú en franjas: arriba el logo en un bloque sólido centrado, con el idioma
+ * y la llamada a la acción en celdas a los lados; abajo (escritorio) los
+ * enlaces centrados en mayúsculas. En móvil la franja de enlaces se abre como
+ * un panel a pantalla completa.
+ */
 export default function Navbar() {
   const { locale, toggleLocale } = useLocale();
   const { nav, labels } = useContent();
-  const { theme, toggleTheme } = useTheme();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const activeSection = useActiveSection(OBSERVED_SECTIONS);
   const scrollToSection = useScrollToSection();
@@ -31,116 +36,130 @@ export default function Navbar() {
     setIsMenuOpen(false);
   };
 
+  const localeToggle = (
+    <button
+      onClick={toggleLocale}
+      aria-label={labels.nav.toggleLanguage}
+      data-id="lang-toggle"
+      className={`${cellClass} text-muted hover:text-fg`}
+    >
+      {LOCALES.map((code, i) => (
+        <span key={code} className="flex items-center gap-2">
+          {i > 0 && <span aria-hidden className="h-3 w-px bg-line" />}
+          <span className={code === locale ? 'text-fg' : undefined}>{code.toUpperCase()}</span>
+        </span>
+      ))}
+    </button>
+  );
+
   return (
-    <header className="fixed inset-x-0 top-0 z-50">
+    <header className="dark fixed inset-x-0 top-0 z-50 border-b border-line">
+      {/* Franja superior */}
+      <div className="relative flex h-14 items-stretch justify-between border-b border-line">
+        {/* Izquierda: menú en móvil, idioma en escritorio */}
+        <div className="flex items-stretch border-r border-line">
+          <button
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            aria-label={labels.nav.toggleMenu}
+            aria-expanded={isMenuOpen}
+            className={`${cellClass} text-fg hover:text-accent-fg lg:hidden`}
+          >
+            {isMenuOpen ? <FiX size={20} /> : <FiMenu size={20} />}
+          </button>
+          <div className="hidden lg:flex">{localeToggle}</div>
+        </div>
+
+        {/* Logo en bloque sólido, centrado */}
+        <button
+          onClick={() => goTo('hero')}
+          aria-label={labels.nav.home}
+          className="absolute inset-y-0 left-1/2 flex -translate-x-1/2 items-center bg-brand-neon px-3 text-brand-ink transition-colors hover:bg-white"
+        >
+          <LogoMark className="h-8 w-12" />
+        </button>
+
+        {/* Derecha: idioma en móvil, llamada a la acción en escritorio */}
+        <div className="flex items-stretch border-l border-line">
+          <div className="flex lg:hidden">{localeToggle}</div>
+          <button
+            onClick={() => goTo('contact')}
+            className={`${cellClass} hidden text-fg hover:bg-brand-neon hover:text-brand-ink lg:flex`}
+          >
+            {nav.cta}
+            <FiArrowRight size={16} />
+          </button>
+        </div>
+      </div>
+
+      {/* Franja de enlaces (escritorio) */}
+      <nav className="hidden h-11 lg:block">
+        <ul className="flex h-full items-stretch justify-center">
+          {NAV_SECTIONS.map((id) => {
+            const isActive = activeSection === id;
+            return (
+              <li key={id}>
+                <button
+                  onClick={() => goTo(id)}
+                  aria-current={isActive ? 'true' : undefined}
+                  className="label relative h-full px-5 text-fg transition-colors hover:text-accent-fg"
+                >
+                  {nav[id]}
+                  {isActive && (
+                    <motion.span
+                      layoutId="nav-active-bar"
+                      aria-hidden
+                      className="absolute inset-x-5 bottom-0 h-[3px] bg-accent"
+                      transition={{ type: 'spring', stiffness: 420, damping: 36 }}
+                    />
+                  )}
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+
       {/* Progreso de lectura */}
       <motion.div
         aria-hidden
-        className="h-0.5 origin-left"
-        style={{
-          scaleX: scrollYProgress,
-          backgroundImage: 'linear-gradient(90deg, var(--grad-from), var(--grad-to))',
-        }}
+        className="absolute inset-x-0 -bottom-px h-0.5 origin-left bg-accent"
+        style={{ scaleX: scrollYProgress }}
       />
 
-      <div className="mx-auto mt-3 max-w-5xl px-4">
-        <nav className="flex h-14 items-center justify-between gap-2 rounded-full border border-line bg-surface/75 pl-4 pr-2.5 shadow-lg shadow-black/5 backdrop-blur-xl">
-          <button
-            onClick={() => goTo('hero')}
-            className="shrink-0 rounded-lg p-1 text-fg transition-colors hover:text-accent-fg"
-            aria-label={labels.nav.home}
+      {/* Menú móvil: panel a pantalla completa con los enlaces en grande */}
+      <AnimatePresence>
+        {isMenuOpen && (
+          <motion.nav
+            initial={{ opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            className="absolute inset-x-0 top-full h-[calc(100svh-3.5rem)] overflow-y-auto bg-bg lg:hidden"
           >
-            <LogoMark className="h-7 w-11" />
-          </button>
-
-          <ul className="hidden items-center gap-0.5 lg:flex">
-            {NAV_SECTIONS.map((id) => {
-              const isActive = activeSection === id;
-              return (
-                <li key={id}>
-                  <button
-                    onClick={() => goTo(id)}
-                    aria-current={isActive ? 'true' : undefined}
-                    className={`relative rounded-full px-3 py-1.5 text-sm font-medium transition-colors ${
-                      isActive ? 'text-fg' : 'text-muted hover:text-fg'
-                    }`}
-                  >
-                    {isActive && (
-                      <motion.span
-                        layoutId="nav-active-pill"
-                        className="absolute inset-0 rounded-full border border-line bg-surface-2"
-                        transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                      />
-                    )}
-                    <span className="relative">{nav[id]}</span>
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-
-          <div className="flex shrink-0 items-center gap-1.5">
-            <button
-              onClick={toggleLocale}
-              aria-label={labels.nav.toggleLanguage}
-              data-id="lang-toggle"
-              className={controlBtnClass}
-            >
-              {locale.toUpperCase()}
-            </button>
-            <button
-              onClick={toggleTheme}
-              aria-label={labels.nav.toggleTheme}
-              data-id="theme-toggle"
-              className={controlBtnClass}
-            >
-              {theme === 'dark' ? <FiMoon size={16} /> : <FiSun size={16} />}
-            </button>
-            <button onClick={() => goTo('contact')} className="btn-primary hidden !px-4 !py-2 sm:inline-flex">
-              {nav.cta}
-            </button>
-            <button
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-              aria-label={labels.nav.toggleMenu}
-              aria-expanded={isMenuOpen}
-              className={`lg:hidden ${controlBtnClass}`}
-            >
-              {isMenuOpen ? <FiX size={16} /> : <FiMenu size={16} />}
-            </button>
-          </div>
-        </nav>
-
-        {/* Menú móvil */}
-        <AnimatePresence>
-          {isMenuOpen && (
-            <motion.ul
-              initial={{ opacity: 0, y: -8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.2 }}
-              className="mt-2 flex flex-col gap-1 rounded-3xl border border-line bg-surface/95 p-3 shadow-xl backdrop-blur-xl lg:hidden"
-            >
+            <ul className="divide-y divide-line border-b border-line">
               {NAV_SECTIONS.map((id) => (
                 <li key={id}>
                   <button
                     onClick={() => goTo(id)}
-                    className={`w-full rounded-2xl px-4 py-3 text-left text-base font-medium transition-colors ${
-                      activeSection === id ? 'bg-surface-2 text-fg' : 'text-muted hover:text-fg'
+                    aria-current={activeSection === id ? 'true' : undefined}
+                    className={`flex w-full items-center justify-between px-6 py-4 font-display text-3xl font-extrabold uppercase transition-colors ${
+                      activeSection === id ? 'text-accent-fg' : 'text-fg hover:text-accent-fg'
                     }`}
                   >
                     {nav[id]}
+                    <FiArrowRight size={20} aria-hidden />
                   </button>
                 </li>
               ))}
-              <li className="pt-1 sm:hidden">
-                <button onClick={() => goTo('contact')} className="btn-primary w-full py-3 text-base">
-                  {nav.cta}
-                </button>
-              </li>
-            </motion.ul>
-          )}
-        </AnimatePresence>
-      </div>
+            </ul>
+            <div className="p-6">
+              <button onClick={() => goTo('contact')} className="btn-primary w-full">
+                {nav.cta}
+              </button>
+            </div>
+          </motion.nav>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

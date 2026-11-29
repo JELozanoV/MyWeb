@@ -37,11 +37,10 @@ export const labels = {
     goTo: 'Ir a imagen',
     image: 'Imagen'
   },
-  // Botón del logo grande del hero: al activarlo se desarma y se arma con código
-  heroLogo: 'Animar el logo: se desarma en líneas de código y se vuelve a armar',
+  // Botón del logo grande del hero: al activarlo se repite la intro de páginas del stack
+  heroLogo: 'Reproducir la intro: pasan las páginas de mi stack y aparece el logo',
   nav: {
     home: 'Ir al inicio',
-    toggleTheme: 'Cambiar tema',
     toggleMenu: 'Abrir o cerrar menú',
     toggleLanguage: 'Cambiar idioma'
   }

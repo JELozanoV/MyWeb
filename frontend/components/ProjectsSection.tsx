@@ -29,7 +29,7 @@ function ProjectCard({ project, featured }: ProjectCardProps) {
   return (
     // Presentación de "producto": la captura domina y el texto va debajo, sobrio
     <article className="project-card">
-      <div className="overflow-hidden rounded-[2rem] border border-line bg-surface shadow-[0_40px_80px_-40px_rgb(0_0_0/0.45)]">
+      <div className="overflow-hidden border border-line bg-surface">
         {hasCarousel && <ProjectImageCarousel images={project.images!} title={project.title} large={featured} />}
 
         {!hasCarousel && project.coverImage && (
@@ -47,8 +47,8 @@ function ProjectCard({ project, featured }: ProjectCardProps) {
 
       <div className="mt-8 grid gap-8 md:mt-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">
         <div>
-          {location && <p className="truncate font-mono text-sm text-muted">{location}</p>}
-          <h3 className="mt-2 text-3xl md:text-5xl">{project.title}</h3>
+          {location && <p className="label truncate text-muted">{location}</p>}
+          <h3 className="mt-2 text-4xl uppercase md:text-6xl">{project.title}</h3>
 
           <div className="mt-6 flex flex-wrap gap-2">
             {project.tags.map((tag) => (
@@ -58,7 +58,7 @@ function ProjectCard({ project, featured }: ProjectCardProps) {
             ))}
           </div>
 
-          <div className="mt-7 flex flex-wrap gap-2">
+          <div className="mt-8 flex flex-wrap gap-4">
             {project.urlDemo && (
               <a href={project.urlDemo} target="_blank" rel="noopener noreferrer" className="btn-primary">
                 {ui.projects.demo}
@@ -87,7 +87,7 @@ function ProjectCard({ project, featured }: ProjectCardProps) {
             onClick={() => setExpanded(!expanded)}
             aria-expanded={expanded}
             aria-controls={descriptionId}
-            className="mt-3 inline-flex items-center gap-1.5 self-start text-sm font-medium text-accent-fg hover:underline"
+            className="label mt-4 inline-flex items-center gap-1.5 self-start text-accent-fg hover:text-fg"
           >
             {expanded ? ui.projects.readLess : ui.projects.readMore}
             <FiChevronDown size={16} className={`transition-transform duration-300 ${expanded ? 'rotate-180' : ''}`} />
@@ -120,7 +120,7 @@ export default function ProjectsSection() {
   const projects = getProjects(locale)
 
   return (
-    <section id="projects" className="section-padding">
+    <section id="projects" className="dark section-padding cut-top">
       <div className="mx-auto max-w-6xl container-padding">
         <SectionHeading title={ui.sections.projects} />
 

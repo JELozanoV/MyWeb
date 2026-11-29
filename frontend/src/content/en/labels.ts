@@ -37,11 +37,10 @@ export const labels = {
     goTo: 'Go to image',
     image: 'Image'
   },
-  // Big hero logo button: activating it breaks the logo into code and rebuilds it
-  heroLogo: 'Animate the logo: it breaks into lines of code and rebuilds itself',
+  // Hero logo button: replays the stack page-flip intro
+  heroLogo: 'Play the intro: my stack pages flip by and the logo appears',
   nav: {
     home: 'Go to top',
-    toggleTheme: 'Toggle theme',
     toggleMenu: 'Toggle menu',
     toggleLanguage: 'Switch language'
   }

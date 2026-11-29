@@ -28,17 +28,17 @@ function Route({ title, techs, description, featured = false }: RouteProps) {
   return (
     <RevealItem
       className={`grid gap-5 py-8 md:grid-cols-[15rem_1fr] md:gap-10 ${
-        featured ? 'mt-4 rounded-[2rem] bg-surface-2 px-6 md:px-10' : 'border-t border-line'
+        featured ? 'mt-4 border-l-4 border-accent-fg bg-surface-2 px-6 md:px-10' : 'border-t border-line'
       }`}
     >
       <div>
-        <h3 className="text-2xl md:text-3xl">{title}</h3>
+        <h3 className="text-3xl uppercase md:text-4xl">{title}</h3>
         {description && <p className="mt-3 text-sm">{description}</p>}
       </div>
       <ul className="flex flex-wrap items-center gap-y-3 self-center">
         {techs.map((tech, index) => (
           <li key={tech.name} className="flex items-center">
-            {index > 0 && <span aria-hidden className="mx-1.5 h-px w-4 bg-accent/70 md:w-6" />}
+            {index > 0 && <span aria-hidden className="mx-1.5 h-px w-4 bg-fg/40 md:w-6" />}
             <TechBadge name={tech.name} level={tech.level} iconKey={tech.iconKey} />
           </li>
         ))}
@@ -59,7 +59,7 @@ export default function Skills() {
     techs.map((tech) => (
       <span key={tech.iconKey} className="mx-7 flex items-center gap-3 text-muted">
         <TechIcon iconKey={tech.iconKey} size={24} />
-        <span className="font-display text-lg font-semibold">{tech.name}</span>
+        <span className="font-display text-xl font-bold uppercase">{tech.name}</span>
       </span>
     ));
 

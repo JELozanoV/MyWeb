@@ -73,7 +73,7 @@ export default function ProjectImageCarousel({ images, title, large = false }: P
         <>
           <button
             onClick={prevImage}
-            className={`absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-black/55 backdrop-blur-sm rounded-full flex items-center justify-center text-white transition-all duration-300 hover:bg-black/75 hover:scale-110 group-hover/carousel:opacity-100 group-hover/carousel:pointer-events-auto ${
+            className={`absolute left-0 top-1/2 -translate-y-1/2 w-11 h-11 bg-brand-neon flex items-center justify-center text-brand-ink transition-[opacity,background-color] duration-200 hover:bg-white group-hover/carousel:opacity-100 group-hover/carousel:pointer-events-auto ${
               showControls ? 'opacity-100' : 'opacity-0 pointer-events-none'
             }`}
             aria-label={labels.carousel.previous}
@@ -83,7 +83,7 @@ export default function ProjectImageCarousel({ images, title, large = false }: P
 
           <button
             onClick={nextImage}
-            className={`absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 bg-black/55 backdrop-blur-sm rounded-full flex items-center justify-center text-white transition-all duration-300 hover:bg-black/75 hover:scale-110 group-hover/carousel:opacity-100 group-hover/carousel:pointer-events-auto ${
+            className={`absolute right-0 top-1/2 -translate-y-1/2 w-11 h-11 bg-brand-neon flex items-center justify-center text-brand-ink transition-[opacity,background-color] duration-200 hover:bg-white group-hover/carousel:opacity-100 group-hover/carousel:pointer-events-auto ${
               showControls ? 'opacity-100' : 'opacity-0 pointer-events-none'
             }`}
             aria-label={labels.carousel.next}
@@ -92,17 +92,17 @@ export default function ProjectImageCarousel({ images, title, large = false }: P
           </button>
 
           {/* Indicadores */}
-          <div className={`absolute bottom-4 left-1/2 -translate-x-1/2 flex space-x-2 rounded-full bg-black/45 px-3 py-2 backdrop-blur-sm transition-opacity duration-300 group-hover/carousel:opacity-100 group-hover/carousel:pointer-events-auto ${
+          <div className={`absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-1.5 bg-black/80 px-3 py-2.5 transition-opacity duration-300 group-hover/carousel:opacity-100 group-hover/carousel:pointer-events-auto ${
             showControls ? 'opacity-100' : 'opacity-0 pointer-events-none'
           }`}>
             {images.map((_, index) => (
               <button
                 key={index}
                 onClick={(e) => goToImage(index, e)}
-                className={`w-2 h-2 rounded-full transition-all duration-300 ${
+                className={`h-1 transition-all duration-300 ${
                   index === currentIndex
-                    ? 'bg-white scale-125'
-                    : 'bg-white/50 hover:bg-white/75'
+                    ? 'w-8 bg-brand-neon'
+                    : 'w-4 bg-white/50 hover:bg-white'
                 }`}
                 aria-label={`${labels.carousel.goTo} ${index + 1}`}
               />
@@ -110,7 +110,7 @@ export default function ProjectImageCarousel({ images, title, large = false }: P
           </div>
 
           {/* Contador de imágenes */}
-          <div className={`absolute top-4 right-4 bg-black/50 backdrop-blur-sm text-white px-3 py-1 rounded-full text-sm font-medium transition-opacity duration-300 group-hover/carousel:opacity-100 ${
+          <div className={`label absolute top-0 right-0 bg-black/80 text-white px-3 py-1.5 tabular-nums transition-opacity duration-300 group-hover/carousel:opacity-100 ${
             showControls ? 'opacity-100' : 'opacity-0'
           }`}>
             {currentIndex + 1} / {images.length}

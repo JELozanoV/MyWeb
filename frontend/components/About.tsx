@@ -15,15 +15,13 @@ export default function About() {
             <p className="text-xl leading-relaxed text-fg/90 md:text-2xl md:leading-relaxed">{about.summary}</p>
           </Reveal>
 
-          <RevealGroup className="grid gap-4" stagger={0.1}>
+          <RevealGroup className="rule-grid" stagger={0.1}>
             {about.highlights.map((item, index) => (
               // Índice como clave: la etiqueta cambia con el idioma y remontaría la tarjeta
-              <RevealItem key={index}>
-                <div className="card !p-6">
-                  <p className="relative text-sm font-medium text-accent-fg">{item.label}</p>
-                  <p className="relative mt-2 font-display text-xl font-semibold text-fg">{item.value}</p>
-                  <p className="relative mt-1 text-sm">{item.detail}</p>
-                </div>
+              <RevealItem key={index} className="bg-bg p-6">
+                <p className="label text-accent-fg">{item.label}</p>
+                <p className="mt-2 font-display text-3xl font-extrabold uppercase leading-none text-fg">{item.value}</p>
+                <p className="mt-2 text-sm">{item.detail}</p>
               </RevealItem>
             ))}
           </RevealGroup>

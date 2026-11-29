@@ -8,7 +8,7 @@ interface SectionHeadingProps {
 }
 
 /**
- * Encabezado común de sección: título grande en Archivo ancho, revelado por
+ * Encabezado común de sección: título condensado en mayúsculas, revelado por
  * palabras, y descripción opcional. Sin etiqueta sobre el título: el título ya
  * dice de qué trata la sección.
  */
@@ -17,7 +17,7 @@ export default function SectionHeading({ title, description, align = 'left' }: S
 
   return (
     <div className={`mb-10 md:mb-14 ${centered ? 'mx-auto max-w-3xl text-center' : 'max-w-4xl'}`}>
-      <h2 className="text-4xl font-extrabold tracking-[-0.03em] sm:text-5xl md:text-6xl">
+      <h2 className="text-5xl sm:text-6xl md:text-7xl">
         {/* key: al cambiar de idioma el título vuelve a animarse */}
         <SplitWords key={title} text={title} />
       </h2>

@@ -1,8 +1,8 @@
 import { useCallback } from 'react';
 import { useLenis } from 'lenis/react';
 
-// Alto aproximado de la barra de navegación flotante
-const NAV_OFFSET = 88;
+// Alto del menú fijo (cambia entre móvil y escritorio) más un pequeño margen
+const getNavOffset = () => (document.querySelector('header')?.offsetHeight ?? 100) + 16;
 
 /**
  * Devuelve una función que desplaza la página hasta una sección por su id.
@@ -18,10 +18,10 @@ export function useScrollToSection() {
       if (!element) return;
 
       if (lenis) {
-        lenis.scrollTo(element, { offset: -NAV_OFFSET });
+        lenis.scrollTo(element, { offset: -getNavOffset() });
         return;
       }
-      const top = element.getBoundingClientRect().top + window.scrollY - NAV_OFFSET;
+      const top = element.getBoundingClientRect().top + window.scrollY - getNavOffset();
       window.scrollTo({ top });
     },
     [lenis]

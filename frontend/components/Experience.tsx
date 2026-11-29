@@ -7,14 +7,14 @@ const isCurrent = (endDate: string) => !/^\d{4}$/.test(endDate.trim());
 
 /**
  * Trayectoria como una tabla de tiempos de carrera: posición, cargo y empresa,
- * y periodo en mono. Los cargos vigentes llevan una franja de color a la
+ * y periodo en rótulo de interfaz. Los cargos vigentes llevan una franja de color a la
  * izquierda. Numerar tiene sentido aquí porque es una secuencia real.
  */
 export default function Experience() {
   const { experience, ui } = useContent();
 
   return (
-    <section id="experience" className="section-padding">
+    <section id="experience" className="dark section-padding cut-top">
       <div className="mx-auto max-w-6xl container-padding">
         <SectionHeading title={ui.sections.experience} />
 
@@ -27,10 +27,10 @@ export default function Experience() {
                 key={index}
                 className="relative grid grid-cols-[2.75rem_1fr] gap-x-4 gap-y-3 border-t border-line py-7 pl-5 md:grid-cols-[4rem_1fr_auto] md:gap-x-8 md:py-9 md:pl-7"
               >
-                {current && <span aria-hidden className="absolute bottom-7 left-0 top-7 w-1 rounded-full bg-accent md:bottom-9 md:top-9" />}
+                {current && <span aria-hidden className="absolute bottom-7 left-0 top-7 w-1 bg-accent md:bottom-9 md:top-9" />}
 
                 <span
-                  className={`font-mono text-2xl font-medium tabular-nums md:text-3xl ${
+                  className={`font-display text-4xl font-extrabold leading-none tabular-nums md:text-5xl ${
                     current ? 'text-accent-fg' : 'text-muted'
                   }`}
                 >
@@ -38,12 +38,12 @@ export default function Experience() {
                 </span>
 
                 <div>
-                  <h3 className="text-xl md:text-2xl">{exp.position}</h3>
-                  <p className="mt-1 font-medium text-accent-fg">{exp.company}</p>
+                  <h3 className="text-2xl uppercase md:text-3xl">{exp.position}</h3>
+                  <p className="label mt-2 text-accent-fg">{exp.company}</p>
                   <p className="mt-4 max-w-3xl">{exp.description}</p>
                 </div>
 
-                <span className="col-start-2 font-mono text-sm tabular-nums text-muted md:col-start-auto md:pt-1.5 md:text-right">
+                <span className="col-start-2 label tabular-nums text-muted md:col-start-auto md:pt-1.5 md:text-right">
                   {exp.startDate === exp.endDate ? exp.startDate : `${exp.startDate} – ${exp.endDate}`}
                 </span>
               </RevealItem>

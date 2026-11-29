@@ -16,6 +16,7 @@ module.exports = {
       fontFamily: {
         sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
         display: ['var(--font-display)', 'var(--font-sans)', 'system-ui', 'sans-serif'],
+        ui: ['var(--font-ui)', 'var(--font-sans)', 'system-ui', 'sans-serif'],
         mono: ['var(--font-mono)', 'ui-monospace', 'monospace'],
       },
       colors: {
@@ -27,6 +28,15 @@ module.exports = {
         line: token('line'),
         fg: token('fg'),
         muted: token('muted'),
+        // Colores fijos de la paleta, para bloques que no cambian (franja, logo)
+        brand: {
+          neon: '#5AF98E',
+          forest: '#357209',
+          maroon: '#4C190F',
+          sage: '#B6BCA0',
+          mist: '#97B7BF',
+          ink: '#0A0A0A',
+        },
         accent: {
           DEFAULT: token('accent'),
           2: token('accent-2'),

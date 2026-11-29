@@ -30,8 +30,14 @@ export const ui = {
     viewCertificate: 'View certificate'
   },
   footer: {
-    madeWith: 'Made with',
-    by: 'by',
+    // Ficha de créditos (como la página de créditos de un cómic)
+    title: 'Site credits',
+    credits: {
+      design: 'Design & code',
+      builtWith: 'Built with',
+      typeface: 'Typeface',
+      updated: 'Updated'
+    },
     backToTop: 'Back to top'
   }
 }
