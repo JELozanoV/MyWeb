@@ -7,13 +7,16 @@ interface ContactLinkCardProps {
   subtitle: string;
   href: string;
   target?: string;
+  /** true: el enlace descarga el archivo (p. ej. el CV) en vez de abrirlo */
+  download?: boolean;
 }
 
-export default function ContactLinkCard({ icon, title, subtitle, href, target }: ContactLinkCardProps) {
+export default function ContactLinkCard({ icon, title, subtitle, href, target, download }: ContactLinkCardProps) {
   return (
     <a
       href={href}
       target={target}
+      download={download || undefined}
       rel={target === '_blank' ? 'noopener noreferrer' : undefined}
       className="card-link group flex items-center gap-3 !p-4 sm:gap-5 sm:!p-5"
     >

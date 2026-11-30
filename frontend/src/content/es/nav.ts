@@ -1,5 +1,5 @@
 export const nav = {
-  services: 'Servicios',
+  strengths: 'Qué aporto',
   about: 'Sobre mí',
   skills: 'Habilidades',
   projects: 'Proyectos',

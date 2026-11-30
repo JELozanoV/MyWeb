@@ -9,8 +9,10 @@ export const ui = {
   },
   contact: {
     getInTouch: 'Ponte en contacto',
-    description: 'Estoy abierto a nuevas oportunidades y colaboraciones en desarrollo web y de software.\nMe interesa participar en proyectos full stack, frontend, backend o iniciativas digitales donde pueda aportar valor.\nHablemos sobre tu próximo proyecto.',
+    description: 'Busco un rol como desarrollador Full Stack en un equipo donde pueda construir producto de punta a punta.\nSi tienes una vacante o quieres conocer más de mi trabajo, escríbeme o descarga mi CV.\nTambién tomo proyectos puntuales.',
     email: 'Email',
+    cv: 'CV',
+    downloadCv: 'Descargar en PDF',
     linkedin: 'LinkedIn',
     github: 'GitHub',
     viewProfile: 'Ver perfil profesional',

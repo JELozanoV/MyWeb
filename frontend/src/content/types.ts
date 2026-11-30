@@ -27,22 +27,23 @@ export interface ProjectContent {
   credit?: { before: string; after: string };
 }
 
-/** Clave de ícono de un servicio; el componente Services la traduce a un ícono */
-export type ServiceIcon = 'web' | 'api' | 'ai' | 'speed';
+/** Clave de ícono de una fortaleza; el componente Strengths la traduce a un ícono */
+export type StrengthIcon = 'web' | 'api' | 'ai' | 'speed';
 
-export interface ServiceItem {
-  icon: ServiceIcon;
+export interface StrengthItem {
+  icon: StrengthIcon;
   title: string;
   description: string;
   features: string[];
 }
 
-export interface ServicesContent {
+/** Sección "Qué aporto a un equipo" */
+export interface StrengthsContent {
   title: string;
   description: string;
   /** Bloque de cierre de la sección: título, texto y botón */
   ctaTitle: string;
   ctaText: string;
   cta: string;
-  items: ServiceItem[];
+  items: StrengthItem[];
 }

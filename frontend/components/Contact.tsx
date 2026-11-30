@@ -3,7 +3,7 @@ import ContactForm from './ContactForm';
 import ContactLinkCard from './ContactLinkCard';
 import SectionHeading from './ui/SectionHeading';
 import Reveal, { RevealGroup, RevealItem } from './ui/Reveal';
-import { FiMail, FiLinkedin, FiGithub } from 'react-icons/fi';
+import { FiMail, FiLinkedin, FiGithub, FiDownload } from 'react-icons/fi';
 
 export default function Contact() {
   const { personal, ui } = useContent();
@@ -43,6 +43,15 @@ export default function Contact() {
                 subtitle={ui.contact.viewRepos}
                 href={personal.github}
                 target="_blank"
+              />
+            </RevealItem>
+            <RevealItem>
+              <ContactLinkCard
+                icon={<FiDownload size={22} />}
+                title={ui.contact.cv}
+                subtitle={ui.contact.downloadCv}
+                href={personal.cvUrl}
+                download
               />
             </RevealItem>
           </RevealGroup>

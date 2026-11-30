@@ -1,12 +1,12 @@
 export const hero = {
-  badge: 'Available for new projects',
+  badge: 'Open to new opportunities',
   // The headline has three parts that enter staggered
   titleStart: 'I build web products',
   titleHighlight: 'fast and scalable,',
-  titleEnd: 'with AI features for your business.',
-  description: 'Full Stack Developer specialized in React, Next.js and Node.js. I turn ideas and business processes into web apps that are clear, robust and ready to grow.',
+  titleEnd: 'with AI connected to real data.',
+  description: "Full Stack Developer working with React, Next.js and Node.js. At Rappi I'm building the Inside Sales team's training platform, used across several Latin American countries.",
   ctaPrimary: 'View projects',
-  ctaContact: "Let's talk",
+  ctaCv: 'Download CV',
   ctaLinkedin: 'LinkedIn',
   scroll: 'Scroll'
 }

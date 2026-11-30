@@ -1,7 +1,7 @@
 import Head from 'next/head'
 import Navbar from '../components/Navbar'
 import Hero from '../components/Hero'
-import Services from '../components/Services'
+import Strengths from '../components/Strengths'
 import About from '../components/About'
 import Skills from '../components/Skills'
 import ProjectsSection from '../components/ProjectsSection'
@@ -29,7 +29,7 @@ export default function Home() {
         <Navbar />
         <main>
           <Hero />
-          <Services />
+          <Strengths />
           <ProjectsSection />
           <Skills />
           <Experience />

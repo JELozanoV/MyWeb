@@ -14,8 +14,8 @@ export const experience = [
     description: 'Design, development and deployment of responsive web platforms for digital communities and international events. I work directly with founders and initiative leaders to turn their goals into technical requirements, focusing on user experience, accessibility and conversion for international audiences, with continuous delivery shaped by user feedback.'
   },
   {
-    position: 'Freelance Web Developer',
-    company: 'Client: BRM',
+    position: 'Web Developer',
+    company: 'BRM · Freelance',
     startDate: '2025',
     endDate: '2025',
     description: 'Design and development of a web application to optimize client retention and guide Call Center advisors. Implementation of dynamic service flows, billing calculators, and performance dashboards using the React and TypeScript ecosystem.'

@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { FiArrowRight, FiArrowDown, FiLinkedin } from 'react-icons/fi';
+import { FiArrowRight, FiArrowDown, FiDownload, FiLinkedin } from 'react-icons/fi';
 import { useContent } from '../src/hooks/useContent';
 import { useScrollToSection } from '../src/hooks/useScrollToSection';
 import HeroLogo from './HeroLogo';
@@ -65,10 +65,12 @@ export default function Hero() {
                 <FiArrowRight size={18} />
               </button>
             </Magnetic>
+            {/* El CV va en lugar de "Hablemos": el CTA del menú ya lleva a Contacto */}
             <Magnetic strength={0.2}>
-              <button onClick={() => scrollToSection('contact')} className="btn-secondary">
-                {hero.ctaContact}
-              </button>
+              <a href={personal.cvUrl} download className="btn-secondary">
+                <FiDownload size={18} />
+                {hero.ctaCv}
+              </a>
             </Magnetic>
             <a href={personal.linkedin} target="_blank" rel="noopener noreferrer" className="btn-ghost">
               <FiLinkedin size={18} />

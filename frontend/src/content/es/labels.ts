@@ -2,7 +2,7 @@ export const labels = {
   // <title> y descripción de la página (SEO y vista previa al compartir)
   meta: {
     title: 'John Lozano — Desarrollador Full Stack',
-    description: 'Portafolio de John Lozano, desarrollador Full Stack especializado en React, Next.js, Node.js e integraciones con IA. Disponible para proyectos freelance y oportunidades laborales.'
+    description: 'Portafolio de John Lozano, desarrollador Full Stack especializado en React, Next.js, Node.js e integraciones con IA. Abierto a oportunidades laborales.'
   },
   form: {
     name: 'Nombre',

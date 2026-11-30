@@ -9,7 +9,7 @@ import LogoMark from './ui/LogoMark';
 
 // Secciones del menú, en el orden en que aparecen en la página.
 // Cada id debe existir como clave en content/{locale}/nav.ts
-const NAV_SECTIONS = ['services', 'projects', 'skills', 'experience', 'about', 'education', 'contact'] as const;
+const NAV_SECTIONS = ['strengths', 'projects', 'skills', 'experience', 'about', 'education', 'contact'] as const;
 // Se observa también el hero para apagar el indicador al volver arriba
 const OBSERVED_SECTIONS = ['hero', ...NAV_SECTIONS] as const;
 const LOCALES = ['es', 'en'] as const;
