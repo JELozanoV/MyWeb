@@ -45,6 +45,26 @@ export interface Project {
 // 🎯 EDITA AQUÍ TUS PROYECTOS - El primero del arreglo es el que se muestra primero
 export const projectsData: Project[] = [
   {
+    id: 1,
+    title: 'Retén+',
+    description: '', // Se obtendrá de los archivos de traducción
+    tags: ['Next.js', 'React', 'TypeScript', 'PostgreSQL', 'Drizzle ORM', 'Claude API', 'Tailwind CSS', 'Vitest'],
+    urlDemo: 'https://retenplus.vercel.app/',
+    urlRepo: 'https://github.com/JELozanoV/reten-',
+    // Capturas del demo publicado (perfiles demo, operador ficticio), escritorio y móvil
+    images: [
+      '/images/projects/reten-plus/portada.webp',
+      '/images/projects/reten-plus/consola-lia.webp',
+      '/images/projects/reten-plus/movil-consola.webp',
+      '/images/projects/reten-plus/desempeno.webp',
+      '/images/projects/reten-plus/equipo.webp',
+      '/images/projects/reten-plus/coaching.webp',
+      '/images/projects/reten-plus/movil-paneles.webp',
+      '/images/projects/reten-plus/planes.webp',
+      '/images/projects/reten-plus/perfiles.webp'
+    ]
+  },
+  {
     id: 2,
     title: 'Inside Sales Academy',
     description: '', // Se obtendrá de los archivos de traducción
@@ -62,38 +82,13 @@ export const projectsData: Project[] = [
       '/images/projects/inside-sales-academy/08-ranking.webp',
       '/images/projects/inside-sales-academy/movil-2.webp'
     ]
-  },
-  {
-    id: 1,
-    title: 'Reten +',
-    description: '', // Se obtendrá de los archivos de traducción
-    tags: ['Next.js', 'Node.js', 'PostgreSQL', 'Express', 'Prisma', 'TypeScript'],
-    urlDemo: 'https://reten-plus-demo.onrender.com/',
-    images: [
-      // 📁 IMÁGENES LOCALES: Tus imágenes del proyecto Reten +
-      '/images/projects/reten/Banner.webp',
-      '/images/projects/reten/reten0.1.webp',
-      '/images/projects/reten/reten0.2.webp',
-      '/images/projects/reten/reten2.webp',
-      '/images/projects/reten/reten3.webp',
-      '/images/projects/reten/reten4.webp',
-      '/images/projects/reten/reten5.webp',
-      '/images/projects/reten/reten6.webp',
-      '/images/projects/reten/reten7.webp',
-      '/images/projects/reten/reten8.webp',
-      '/images/projects/reten/reten9.webp',
-      '/images/projects/reten/reten10.webp',
-      '/images/projects/reten/reten11.webp',
-      '/images/projects/reten/reten12.webp',
-      '/images/projects/reten/reten13.webp'
-    ]
   }
 ]
 
 // Mapeo de títulos a claves de traducción (content/{locale}/projects.ts)
 const titleToKey: { [key: string]: keyof typeof projectsES } = {
   'Inside Sales Academy': 'insideSales',
-  'Reten +': 'reten'
+  'Retén+': 'reten'
 }
 
 const getTranslatedCredit = (projectTitle: string, locale: string) => {
