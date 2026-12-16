@@ -53,15 +53,15 @@ export const projectsData: Project[] = [
     urlRepo: 'https://github.com/JELozanoV/reten-',
     // Capturas del demo publicado (perfiles demo, operador ficticio), escritorio y móvil
     images: [
-      '/images/projects/reten-plus/portada.webp',
-      '/images/projects/reten-plus/consola-lia.webp',
-      '/images/projects/reten-plus/movil-consola.webp',
-      '/images/projects/reten-plus/desempeno.webp',
-      '/images/projects/reten-plus/equipo.webp',
-      '/images/projects/reten-plus/coaching.webp',
-      '/images/projects/reten-plus/movil-paneles.webp',
-      '/images/projects/reten-plus/planes.webp',
-      '/images/projects/reten-plus/perfiles.webp'
+      '/images/projects/retenplus/portada.webp',
+      '/images/projects/retenplus/consola-lia.webp',
+      '/images/projects/retenplus/movil-consola.webp',
+      '/images/projects/retenplus/desempeno.webp',
+      '/images/projects/retenplus/equipo.webp',
+      '/images/projects/retenplus/coaching.webp',
+      '/images/projects/retenplus/movil-paneles.webp',
+      '/images/projects/retenplus/planes.webp',
+      '/images/projects/retenplus/perfiles.webp'
     ]
   },
   {
