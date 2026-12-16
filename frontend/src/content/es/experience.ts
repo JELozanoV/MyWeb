@@ -10,8 +10,8 @@ export const experience = [
     position: 'Desarrollador Web',
     company: 'Digital Nomads Association Colombia (DNACol) · Independiente',
     startDate: 'May 2026',
-    endDate: 'Actualidad',
-    description: 'Diseño, desarrollo y despliegue de plataformas web responsivas para comunidades digitales y eventos internacionales. Trabajo directo con fundadores y líderes de iniciativas para convertir sus objetivos en requerimientos técnicos, con foco en la experiencia de usuario, la accesibilidad y la conversión para audiencias internacionales, y entregas continuas ajustadas al feedback de los usuarios.'
+    endDate: 'Nov 2026',
+    description: 'Diseño, desarrollo y despliegue de plataformas web responsivas para comunidades digitales y eventos internacionales. Trabajé directamente con fundadores y líderes de iniciativas para convertir sus objetivos en requerimientos técnicos, con foco en la experiencia de usuario, la accesibilidad y la conversión para audiencias internacionales, y entregas continuas ajustadas al feedback de los usuarios.'
   },
   {
     position: 'Desarrollador Web',

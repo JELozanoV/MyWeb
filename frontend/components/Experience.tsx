@@ -2,8 +2,9 @@ import { useContent } from '../src/hooks/useContent';
 import SectionHeading from './ui/SectionHeading';
 import { RevealGroup, RevealItem } from './ui/Reveal';
 
-// Un cargo sigue vigente si su fecha de fin no es un año ("Actualidad" / "Present")
-const isCurrent = (endDate: string) => !/^\d{4}$/.test(endDate.trim());
+// Un cargo sigue vigente si su fecha de fin no lleva año ("Actualidad" / "Present");
+// "2025" o "Nov 2026" son cargos terminados
+const isCurrent = (endDate: string) => !/\d{4}/.test(endDate);
 
 /**
  * Trayectoria como una tabla de tiempos de carrera: posición, cargo y empresa,

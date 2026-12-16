@@ -10,8 +10,8 @@ export const experience = [
     position: 'Web Developer',
     company: 'Digital Nomads Association Colombia (DNACol) · Freelance',
     startDate: 'May 2026',
-    endDate: 'Present',
-    description: 'Design, development and deployment of responsive web platforms for digital communities and international events. I work directly with founders and initiative leaders to turn their goals into technical requirements, focusing on user experience, accessibility and conversion for international audiences, with continuous delivery shaped by user feedback.'
+    endDate: 'Nov 2026',
+    description: 'Design, development and deployment of responsive web platforms for digital communities and international events. I worked directly with founders and initiative leaders to turn their goals into technical requirements, focusing on user experience, accessibility and conversion for international audiences, with continuous delivery shaped by user feedback.'
   },
   {
     position: 'Web Developer',
