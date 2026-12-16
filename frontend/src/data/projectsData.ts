@@ -50,7 +50,6 @@ export const projectsData: Project[] = [
     description: '', // Se obtendrá de los archivos de traducción
     tags: ['Next.js', 'React', 'TypeScript', 'PostgreSQL', 'Drizzle ORM', 'Claude API', 'Tailwind CSS', 'Vitest'],
     urlDemo: 'https://retenplus.vercel.app/',
-    urlRepo: 'https://github.com/JELozanoV/reten-',
     // Capturas del demo publicado (perfiles demo, operador ficticio), escritorio y móvil
     images: [
       '/images/projects/retenplus/portada.webp',
